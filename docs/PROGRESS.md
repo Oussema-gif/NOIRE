@@ -1,0 +1,2 @@
+# NOIRÉ V2 • 16 December 2026
+A–C. Read V1 without modification. FFprobe and FFmpeg inspection done. Verified local CLI, workspace, models and credit quotes. 0 spent and no Higgsfield jobs. Approved internal opening concept, compared three routes and selected suspended matter. See DESIGN.md and docs/STORYBOARD.md. Next inspect the isolated master and light plate, then prove the Midnight Oud camera in a browser before producing other scents.

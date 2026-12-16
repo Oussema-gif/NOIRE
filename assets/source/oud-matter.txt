@@ -1,0 +1,6 @@
+Extract the floating natural ingredient pieces of this reference campaign as a SQUARE transparent PNG sprite sheet with FOUR separate objects, evenly spaced, in a strict invisible 2 by 2 grid with transparent gutters and margins. All elements completely isolated on real alpha transparency. Each element contained entirely inside its own quarter with NO overlap at all. No floor, no background, no UI, no text, no perfume bottle, no shadows. 
+Upper LEFT quadrant: the large dark curving and forked flake of charred oud wood from bottom left of the reference image. Fibrous, angular, pointed, rugged, deep espresso black wood with strong bright copper rimlight along top ridges, shaped like a soaring wing. 
+Upper RIGHT: the long diagonal split twisted thin jagged fragment of black oud wood rising to the upper right, as seen in the upper right background, warm copper rimlight.
+Lower LEFT: a single small jewel of translucent faceted irregular raw rich honey amber resin from the photo with brilliant glowing golden refracted light at edges.
+Lower RIGHT: one elongated amber resin chip. 
+Very detailed photorealistic, macro still life photography, exact same cinematic lighting as reference. Keep all four floating objects entirely separate and fully visible, centered on each quadrant, no debris.
