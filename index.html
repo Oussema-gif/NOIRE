@@ -14,16 +14,16 @@
 <a href="#notes" class="skip">Skip to scent notes</a>
 <header>
   <a class="brand" href="#collection" aria-label="NOIRÉ home">NOIRÉ</a>
-  <nav aria-label="Primary">
+  <nav id="navigation" aria-label="Primary">
     <a href="#collection" aria-current="location">Collection</a>
     <a href="#notes">Scent Notes</a>
     <a href="#house">The House</a>
   </nav>
-  <button id="sound" aria-pressed="false" aria-label="Sound">
+  <button id="sound" aria-pressed="false" aria-label="Sound off">
     <svg viewBox="0 0 44 28" width="42" height="28" aria-hidden="true"><path d="M2 12v4m6-8v12m7-15v18M22 1v26m7-20v14m7-11v8m6-6v4" /></svg>
     <span>Sound off</span>
   </button>
-  <button id="menu" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <button id="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main>
 <section id="collection" aria-label="Fragrance collection">
@@ -41,9 +41,9 @@
       <a class="line discover" href="#notes"><span>Discover scent</span><svg width="60" height="16" viewBox="0 0 60 16" aria-hidden="true"><path d="M0 8h58l-6-6m6 6-6 6"/></svg></a>
     </div>
     <div class="rail" role="group" aria-label="Select fragrance">
-      <button aria-label="Midnight Oud" aria-pressed="true">01</button>
-      <button aria-label="Emerald Veil" aria-pressed="false">02</button>
-      <button aria-label="Rouge Éternel" aria-pressed="false">03</button>
+      <button aria-label="01 Midnight Oud" aria-pressed="true">01</button>
+      <button aria-label="02 Emerald Veil" aria-pressed="false">02</button>
+      <button aria-label="03 Rouge Éternel" aria-pressed="false">03</button>
     </div>
     <div class="controls">
       <div class="arrows">
@@ -56,6 +56,38 @@
   </div>
   <div id="universe"></div>
 </section>
+<section id="notes" aria-labelledby="notes-title">
+  <img loading="lazy" alt="" class="still">
+  <div class="score">
+    <h2 id="notes-title">Scent <em>Notes</em></h2>
+    <div class="notes-list"></div>
+  </div>
+</section>
+<section id="house" aria-labelledby="craft-title">
+  <div class="essay">
+    <span class="section-name">The House</span>
+    <h2 id="craft-title">Cut to catch<br>the <em>light.</em></h2>
+    <p>Each NOIRÉ fragrance takes the same form. A square of heavy glass, cut at the corners so a single ray of light can travel through the colour of the perfume.</p>
+    <p>Turn it in your hand. The smooth glass gives way to fine ridges on the cap.</p>
+    <button class="line film"><span>Play film</span></button>
+  </div>
+  <img loading="lazy" alt="Midnight Oud with its embossed black NOIRÉ carton" src="/media/house.webp">
+</section>
+<section id="invitation" aria-label="Invitation">
+  <h2>The art of being<br><em>unforgettable.</em></h2>
+  <a class="line" href="#collection"><span>Return to collection</span></a>
+  <footer>
+    <a class="brand" href="#collection" aria-label="NOIRÉ home">NOIRÉ</a>
+    <span>A fictional fragrance house</span>
+    <a href="#collection">Back to top</a>
+  </footer>
+</section>
 </main>
+<dialog aria-label="NOIRÉ campaign film" id="cinema">
+  <button class="ring close" aria-label="Close film"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l16 16M2 18 18 2"/></svg></button>
+  <video controls playsinline preload="none" aria-label="Silent film of the three fragrances" aria-describedby="synopsis"></video>
+  <p id="synopsis" class="sr">Amber light travels through Midnight Oud. The bottle turns through dew and leaves into Emerald Veil, then through falling petals into Rouge Éternel.</p>
+  <p hidden role="status">The film couldn’t load. Close the player to return to the collection.</p>
+</dialog>
 </body>
 </html>
