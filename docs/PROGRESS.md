@@ -1,2 +1,4 @@
 # NOIRÉ V2 • 16 December 2026
 A–C. Read V1 without modification. FFprobe and FFmpeg inspection done. Verified local CLI, workspace, models and credit quotes. 0 spent and no Higgsfield jobs. Approved internal opening concept, compared three routes and selected suspended matter. See DESIGN.md and docs/STORYBOARD.md. Next inspect the isolated master and light plate, then prove the Midnight Oud camera in a browser before producing other scents.
+
+D–E. Master 1104 × 1424 silhouette, amber plate and four alpha ingredients accepted. npm ci --offline --ignore-scripts, bash scripts/media.sh, npm run typecheck and pilot preview passed. Playwright Chromium at 1586 × 992 and 390 × 844, 1200 × 750 pilot video checked at 3 fps. First fixes addressed wood placement, texture aliasing and second-pose copy. Clockwise tilt, fixed-focus orbit, no baked stage. 0 credits and no external jobs. Next finish the other light fields, switching, navigation, sound, craft and film.
