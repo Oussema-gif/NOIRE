@@ -9,12 +9,17 @@ const baseURL = env.BASE_URL || 'http://127.0.0.1:4173/'
 function observe() {
   const metrics = { lcpMs: null, cls: 0, inpEstimateMs: null, observedInteractions: 0 }
   const interactions = new Map()
-  let first = 0, last = 0, score = 0
+  let first = 0,
+    last = 0,
+    score = 0
   function watch(type, consume) {
-    new PerformanceObserver(list => list.getEntries().forEach(consume))
-      .observe({ type, buffered: true, durationThreshold: 16 })
+    new PerformanceObserver((list) => list.getEntries().forEach(consume)).observe({
+      type,
+      buffered: true,
+      durationThreshold: 16,
+    })
   }
-  watch('largest-contentful-paint', entry => {
+  watch('largest-contentful-paint', (entry) => {
     metrics.lcpMs = Math.round(entry.startTime)
     metrics.lcpElement = entry.element?.tagName
     metrics.lcpAsset = entry.url ? entry.url.split('/').pop().split('?')[0] : null
@@ -48,20 +53,23 @@ function observe() {
     startFrames: () => requestAnimationFrame(frame),
     frames(stop = false) {
       if (stop) sampling = false
-      const gaps = timestamps.slice(1).map((t, i) => t - timestamps[i]).sort((a, b) => a - b)
+      const gaps = timestamps
+        .slice(1)
+        .map((t, i) => t - timestamps[i])
+        .sort((a, b) => a - b)
       const elapsedMs = timestamps.at(-1) - timestamps[0]
       timestamps = []
       if (!gaps.length) return null
       return {
         intervalCount: gaps.length,
         elapsedMs: Math.round(elapsedMs),
-        meanRafHz: Math.round(gaps.length * 1000 / elapsedMs),
-        p95GapMs: Math.round(gaps[Math.ceil(gaps.length * .95) - 1]),
+        meanRafHz: Math.round((gaps.length * 1000) / elapsedMs),
+        p95GapMs: Math.round(gaps[Math.ceil(gaps.length * 0.95) - 1]),
         maxGapMs: Math.round(gaps.at(-1)),
       }
     },
     resources() {
-      const entries = ['navigation', 'resource'].flatMap(type => performance.getEntriesByType(type))
+      const entries = ['navigation', 'resource'].flatMap((type) => performance.getEntriesByType(type))
       return {
         completed: entries.length,
         encodedBodyBytes: entries.reduce((sum, entry) => sum + entry.encodedBodySize, 0),
@@ -76,23 +84,28 @@ async function probeFilm() {
   const video = document.createElement('video')
   const seeks = []
   if (!video.canPlayType('video/webm')) return { error: 'WebM unavailable' }
-  const wait = event => new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => reject(new Error(event + ' timeout')), 8000)
-    video.onerror = () => {
-      clearTimeout(timeout)
-      reject(new Error(video.error?.message || 'Film unavailable'))
-    }
-    video.addEventListener(event, () => {
-      clearTimeout(timeout)
-      resolve()
-    }, { once: true })
-  })
+  const wait = (event) =>
+    new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error(event + ' timeout')), 8000)
+      video.onerror = () => {
+        clearTimeout(timeout)
+        reject(new Error(video.error?.message || 'Film unavailable'))
+      }
+      video.addEventListener(
+        event,
+        () => {
+          clearTimeout(timeout)
+          resolve()
+        },
+        { once: true },
+      )
+    })
   try {
     const ready = wait('loadeddata')
     video.preload = 'auto'
     video.src = '/media/film.webm'
     await ready
-    for (const fraction of [.25, .8, .1]) {
+    for (const fraction of [0.25, 0.8, 0.1]) {
       const target = video.duration * fraction
       const seeked = wait('seeked')
       const start = performance.now()
@@ -147,12 +160,20 @@ const browser = await chromium.launch({ headless: true })
 const report = {
   origin: new URL(baseURL).origin,
   chromium: browser.version(),
-  conditions: 'Fresh contexts, DPR 1, no throttling. INP estimate uses the longest observed interaction (16ms threshold).',
+  conditions:
+    'Fresh contexts, DPR 1, no throttling. INP estimate uses the longest observed interaction (16ms threshold).',
   runs: [],
 }
 try {
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'no-preference' })
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    const context = await browser.newContext({
+      viewport,
+      deviceScaleFactor: 1,
+      reducedMotion: 'no-preference',
+    })
     try {
       report.runs.push(await measure(await context.newPage(), viewport))
     } finally {
