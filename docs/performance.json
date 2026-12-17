@@ -1,0 +1,127 @@
+{
+  "origin": "http://127.0.0.1:4173",
+  "chromium": "159.0.8154.6",
+  "conditions": "Fresh contexts, DPR 1, no throttling. INP estimate uses the longest observed interaction (16ms threshold).",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "initial": {
+        "completed": 12,
+        "encodedBodyBytes": 545188,
+        "transferBytes": 548788
+      },
+      "switching": {
+        "intervalCount": 316,
+        "elapsedMs": 6083,
+        "meanRafHz": 52,
+        "p95GapMs": 33,
+        "maxGapMs": 67
+      },
+      "scrollY": [
+        1440,
+        0
+      ],
+      "lcpMs": 208,
+      "cls": 0.00007082991737397119,
+      "inpEstimateMs": 48,
+      "observedInteractions": 4,
+      "lcpElement": "IMG",
+      "lcpAsset": "oud-0.webp",
+      "scrolling": {
+        "intervalCount": 147,
+        "elapsedMs": 2833,
+        "meanRafHz": 52,
+        "p95GapMs": 33,
+        "maxGapMs": 83
+      },
+      "afterInteraction": {
+        "completed": 25,
+        "encodedBodyBytes": 1592066,
+        "transferBytes": 1599566
+      },
+      "film": {
+        "duration": 12,
+        "width": 1280,
+        "height": 720,
+        "seeks": [
+          {
+            "target": 3,
+            "actual": 3,
+            "latencyMs": 17
+          },
+          {
+            "target": 9.600000000000001,
+            "actual": 9.6,
+            "latencyMs": 20
+          },
+          {
+            "target": 1.2000000000000002,
+            "actual": 1.2,
+            "latencyMs": 14
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "initial": {
+        "completed": 12,
+        "encodedBodyBytes": 492630,
+        "transferBytes": 496230
+      },
+      "switching": {
+        "intervalCount": 357,
+        "elapsedMs": 6083,
+        "meanRafHz": 59,
+        "p95GapMs": 17,
+        "maxGapMs": 50
+      },
+      "scrollY": [
+        1352,
+        0
+      ],
+      "lcpMs": 76,
+      "cls": 0.0012142138051821122,
+      "inpEstimateMs": 24,
+      "observedInteractions": 4,
+      "lcpElement": "IMG",
+      "lcpAsset": "oud-small.webp",
+      "scrolling": {
+        "intervalCount": 171,
+        "elapsedMs": 2850,
+        "meanRafHz": 60,
+        "p95GapMs": 17,
+        "maxGapMs": 17
+      },
+      "afterInteraction": {
+        "completed": 25,
+        "encodedBodyBytes": 1399520,
+        "transferBytes": 1407020
+      },
+      "film": {
+        "duration": 12,
+        "width": 1280,
+        "height": 720,
+        "seeks": [
+          {
+            "target": 3,
+            "actual": 3,
+            "latencyMs": 21
+          },
+          {
+            "target": 9.600000000000001,
+            "actual": 9.6,
+            "latencyMs": 29
+          },
+          {
+            "target": 1.2000000000000002,
+            "actual": 1.2,
+            "latencyMs": 18
+          }
+        ]
+      }
+    }
+  ]
+}

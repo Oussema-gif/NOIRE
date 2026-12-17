@@ -1,4 +1,6 @@
 # Suspended matter
+[Moodboard](../assets/generated/materials.jpg) · [Master and variants](../assets/generated/family.jpg) · [Angle study](../assets/generated/reference.jpg) · [Opening composition](../assets/concept/opening.png) · [Scene studies](../assets/concept/story.png)
+
 A scent briefly reveals the materials that surround its wearer. The recognisable object is the heavy cut square, a deep optical heel, two thin metal rims enclosing a black ribbed cylinder, and a small bridge of polished metal. A widely tracked inscription is applied directly to glass. Retain the same neck, fill line and type anchors across the range. Carton concept uses black uncoated stock, a blind crease following the bevel, a single foil inscription and a lining keyed to the liquid.
 
 ## Alternatives studied

@@ -1,0 +1,12 @@
+# Movement and interaction
+
+## Camera
+The opening lasts 1.25 s and never blocks input. Native scrolling drives a sticky 100svh stage over another 160svh of travel. The animation samples normalized document position, independent of wheel speed. One sine-squared pulse approaches the glass. A signed sinusoid alternates visible sides. During the first quarter the type recedes. Through the middle half the camera reads bevels, lettering and liquid at up to about three times scale. A narrow view steers the focus downward through the glass. The number rail retires for the close-up. At the end the flacon stands on the left and copy resolves on the right. Portrait keeps the second pose above the copy. Scrolling up inverts the same functions. Notes approach the frame as the set releases.
+
+## Changing atmosphere
+The selector is live at the opening and after the orbit. Previous, next, a numbered stop, Left or Right, drag and touch all route to one signed position. It wraps at three. Vertical touch travel remains native. A drag must exceed the smaller of 68px and 12% of the viewport and be 1.25 times stronger horizontally. A partial gesture leans the object. Each new request rebases from the displayed position. A token rejects obsolete decode completions. Only the latest destination is staged, with a one-second slow-media escape. No queue of independent visual animations.
+
+A full move lasts 1010, 1060 or 1140 ms according to destination. The front turns away. A travelling seam cuts the field diagonally, the plane of light moves over the edge, and ingredients cross at separate rates. The new plate masks the old one. At half-distance, both text weights are zero. A single update commits the name, texture, rail, ingredients, notes, URL, ambient chord and closing field. The incoming side rotates back towards the visitor and the new name resolves. No pair of superimposed labels. The wood pivots across the lower edge, leaves lift with dew, petals descend and twist.
+
+## Limits
+Pointer offsets ease to rest. Idle frames stop, render size follows the viewport with a 1.75 DPR cap and bounded 1152px or 1400px buffers. Context loss restores a separate photographic silhouette. Reduced motion removes the extended travel, intro, parallax and animated switches. Escape dismisses the menu or film. Sound is opt-in, synthesized locally and suspended in a hidden tab. The player and collection are independent. Background smoke and silk are photographs, with movement through camera travel and compositing. There is no fluid simulation.
