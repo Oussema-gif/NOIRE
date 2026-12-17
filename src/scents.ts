@@ -4,6 +4,8 @@ export const scents = [
     name: 'Midnight Oud',
     chapter: 'The Darkness',
     tilt: 10,
+    specimen: 2,
+    focus: [[22, 62], [30, 40], [45, 70]],
     notes: ['Oud', 'Amber', 'Smoked cedar'],
     details: [
       'The first impression is dark wood, split open to reveal a trace of leather.',
@@ -22,6 +24,8 @@ export const scents = [
     name: 'Emerald Veil',
     chapter: 'The Awakening',
     tilt: -9,
+    specimen: 3,
+    focus: [[23, 40], [44, 62], [32, 77]],
     notes: ['Bergamot', 'Vetiver', 'Cedar'],
     details: [
       'A small burst of bitter citrus, like the oil on your fingers after peeling a bergamot.',
@@ -39,7 +43,9 @@ export const scents = [
     id: 'rouge',
     name: 'Rouge Éternel',
     chapter: 'The Desire',
-    tilt: 15,
+    tilt: 12,
+    specimen: 2,
+    focus: [[24, 27], [39, 74], [55, 58]],
     notes: ['Black rose', 'Vanilla', 'Musk'],
     details: [
       'Velvety petals unfold slowly, with a dark edge of crushed fruit.',
@@ -47,9 +53,9 @@ export const scents = [
       'A quiet musk stays close, like the scent left on a silk collar.',
     ],
     props: [
-      [34, 79, 17, 11, 48, 24],
+      [34, 80, 16, 8, 47, 25],
       [83, 30, 12, 85, 15, 18],
-      [43, 15, 9, 18, 18, 14],
+      [41, 18, 8, 16, 21, 16],
       [82, 75, 19, 82, 50, 26],
     ],
   },

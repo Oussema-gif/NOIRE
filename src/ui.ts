@@ -18,26 +18,38 @@ export function display(index: number) {
   )
   all('.rail button').forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)))
   const list = get('.notes-list')
+  const study = get('.study')
+  study.classList.remove('examining')
+  get('.inscription').textContent = s.name
   list.replaceChildren(
     ...s.notes.map((note, i) => {
       const item = document.createElement('details')
       item.name = 'note'
       const summary = document.createElement('summary')
-      summary.append(document.createElement('i'), note)
+      summary.append(note, document.createElement('i'))
+      item.ontoggle = () => {
+        if (!item.isConnected) return
+        const active = list.querySelector('details[open]')
+        study.classList.toggle('examining', !!active)
+        if (!item.open) return
+        const [x,y] = s.focus[i]
+        study.style.setProperty('--fx', x + '%')
+        study.style.setProperty('--fy', y + '%')
+      }
       const description = document.createElement('p')
       description.textContent = s.details[i]
       item.append(summary, description)
       return item
     }),
   )
-  const still = get<HTMLImageElement>('.still')
-  still.hidden = false
-  still.dataset.src = '/media/notes-' + s.id + '.webp'
-  if (still.hasAttribute('src')) still.src = still.dataset.src
-  get('#invitation').style.setProperty(
-    '--closing',
-    'url(/media/' + s.id + (matchMedia('(max-aspect-ratio:1/1)').matches ? '-small' : '') + '.webp)',
-  )
+  function plate(selector:string, file:string) {
+    const image=get<HTMLImageElement>(selector)
+    image.hidden=false
+    image.dataset.src='/media/'+file+'.webp'
+    if (image.hasAttribute('src')) image.src=image.dataset.src
+  }
+  plate('.still','notes-'+s.id)
+  plate('.specimen',s.id+'-'+s.specimen)
 }
 
 export function navigation(signal: AbortSignal) {
@@ -54,8 +66,17 @@ export function navigation(signal: AbortSignal) {
     },
     { rootMargin: '85% 0px' },
   )
-  observer.observe(get('.still'))
-  observer.observe(get('#house img'))
+  // The center flacon sits on the front edge of a shallow arc.
+  for (const s of scents) {
+    const vessel=document.createElement('div')
+    vessel.className='vessel '+s.id
+    const bottle=new Image()
+    bottle.alt=''
+    bottle.dataset.src='/media/'+s.id+'-glass.webp'
+    vessel.append(bottle,bottle.cloneNode())
+    get('.trio').append(vessel)
+  }
+  for(const img of all('.still,.specimen,#house img,.vessel img')) observer.observe(img)
   signal.addEventListener('abort', () => observer.disconnect(), { once: true })
   const menu = get('#menu'),
     header = get('header'),
