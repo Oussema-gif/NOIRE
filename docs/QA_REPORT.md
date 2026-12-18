@@ -76,3 +76,6 @@ FFprobe and full FFmpeg decodes with error termination passed for all four match
 All 13 original PNGs and prompt files are unchanged. The cap and face use the master. The narrow sides are inferred from its bevels. There is no modeled rear, fluid simulation or volumetric smoke. A very slow image response may delay a change while leaving the previous selection available. When a requested file fails, its layer can be absent. Navigation and text remain usable.
 
 No known blocking defect remains in the tested local release. Physical iOS and Android hardware, a human screen-reader pass, assistive input on those devices, a live CDN, constrained mobile networks and field measurements remain unverified. WPE WebKit is a local engine check. If staging is authorized, repeat deep entry, swipe, focus, playback and timing on physical devices before public release.
+
+## V2.1.0 · 18 December 2026
+npm run lint, npm run typecheck, npm test (8/8), npm run build and npm run e2e (44/44, optional Fedora wrapper, 2.2 minutes) passed. npm audit returned 0 vulnerabilities. Extracted 44 files, 15,568,717 bytes zipped. 21 contrast probes minimum 4.88. Desktop/phone local LCP 248/164 ms. No known release blocker. Live hosting and devices untested. Use public/_headers for manual and connected builds. Older archive statistics above are historical.

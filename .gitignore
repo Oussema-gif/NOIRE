@@ -5,3 +5,6 @@ playwright-report/
 *.zip
 .env*
 .work/
+
+# Private launch desk and client acquisition materials
+/commercial/
