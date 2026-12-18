@@ -9,6 +9,8 @@ try {
     [1586, 992],
     [1920, 1080],
     [1440, 900],
+    [1280, 720],
+    [430, 932],
     [768, 1024],
     [390, 844],
     [360, 800],
@@ -35,7 +37,7 @@ try {
       for (const scent of ['veil', 'rouge', 'oud']) {
         await page.keyboard.press('ArrowRight')
         await page.waitForSelector('[data-turning]', { state: 'attached' })
-        if (scent === 'veil' && [390, 1440].includes(width)) {
+        if (scent === 'veil' && width !== 844) {
           for (let n = 0; n < 7; n++) {
             await page.waitForTimeout(68)
             await save('turn-' + n)

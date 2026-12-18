@@ -32,7 +32,7 @@ export function display(index: number) {
         const active = list.querySelector('details[open]')
         study.classList.toggle('examining', !!active)
         if (!item.open) return
-        const [x,y] = s.focus[i]
+        const [x, y] = s.focus[i]
         study.style.setProperty('--fx', x + '%')
         study.style.setProperty('--fy', y + '%')
       }
@@ -42,14 +42,14 @@ export function display(index: number) {
       return item
     }),
   )
-  function plate(selector:string, file:string) {
-    const image=get<HTMLImageElement>(selector)
-    image.hidden=false
-    image.dataset.src='/media/'+file+'.webp'
-    if (image.hasAttribute('src')) image.src=image.dataset.src
+  function plate(selector: string, file: string) {
+    const image = get<HTMLImageElement>(selector)
+    image.hidden = false
+    image.dataset.src = '/media/' + file + '.webp'
+    if (image.hasAttribute('src')) image.src = image.dataset.src
   }
-  plate('.still','notes-'+s.id)
-  plate('.specimen',s.id+'-'+s.specimen)
+  plate('.still', 'notes-' + s.id)
+  plate('.specimen', s.id + '-' + s.specimen)
 }
 
 export function navigation(signal: AbortSignal) {
@@ -60,6 +60,10 @@ export function navigation(signal: AbortSignal) {
         const img = entry.target as HTMLImageElement
         if (entry.isIntersecting && img.dataset.src) {
           img.src = img.dataset.src
+          if (img.parentElement?.classList.contains('vessel')) {
+            get('.tableau').classList.add('ready')
+            img.parentElement.style.setProperty('--silhouette', 'url(' + img.dataset.src + ')')
+          }
           observer.unobserve(img)
         }
       }
@@ -68,15 +72,15 @@ export function navigation(signal: AbortSignal) {
   )
   // The center flacon sits on the front edge of a shallow arc.
   for (const s of scents) {
-    const vessel=document.createElement('div')
-    vessel.className='vessel '+s.id
-    const bottle=new Image()
-    bottle.alt=''
-    bottle.dataset.src='/media/'+s.id+'-glass.webp'
-    vessel.append(bottle,bottle.cloneNode())
+    const vessel = document.createElement('div')
+    vessel.className = 'vessel ' + s.id
+    const bottle = new Image()
+    bottle.alt = ''
+    bottle.dataset.src = '/media/' + s.id + '-print.webp'
+    vessel.append(bottle, bottle.cloneNode())
     get('.trio').append(vessel)
   }
-  for(const img of all('.still,.specimen,#house img,.vessel img')) observer.observe(img)
+  for (const img of all('.still,.specimen,#house img,.vessel img')) observer.observe(img)
   signal.addEventListener('abort', () => observer.disconnect(), { once: true })
   const menu = get('#menu'),
     header = get('header'),
@@ -119,6 +123,7 @@ export function navigation(signal: AbortSignal) {
       status.hidden = true
       player.hidden = false
       const path = player.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4'
+      player.poster = '/media/poster.jpg'
       player.src = '/media/film.' + path
       void player.play().catch(() => {
         /* Native controls remain available if autoplay is blocked. */

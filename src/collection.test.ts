@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest'
 import { scents, wrap, gesture, indexOfScent } from './scents'
-import { phase } from './collection'
+import { collection, phase } from './collection'
 import { geometry } from './glass'
 import { statSync } from 'node:fs'
 
@@ -47,4 +47,41 @@ test('bounded hero and optional film payload', () => {
     expect(hero).toBeLessThan(650000)
   }
   for (const ext of ['mp4', 'webm']) expect(bytes('film.' + ext)).toBeLessThan(10000000)
+})
+
+test('held turns stop before the change and settle from the same pose on release', async () => {
+  const dial = collection(
+    0,
+    () => {},
+    () => Promise.resolve(),
+  )
+  dial.scrub(0.8)
+  await Promise.resolve()
+  const held = dial.advance(performance.now())
+  expect(held.index).toBe(0)
+  expect(held.present).toBe(0)
+  expect(held.turn).toBeCloseTo(0.94)
+  expect(held.animating).toBe(false)
+  dial.step(1, false)
+  await Promise.resolve()
+  expect(dial.advance(performance.now()).turn).toBeCloseTo(held.turn)
+  expect(dial.advance(performance.now() + 1500)).toMatchObject({ index: 1, active: false, present: 1 })
+})
+
+test('an obsolete decode cannot take over a reversing gesture', async () => {
+  const jobs = new Map<number, () => void>()
+  const dial = collection(
+    0,
+    () => {},
+    (i) => new Promise<void>((resolve) => jobs.set(i, resolve)),
+  )
+  dial.scrub(0.4)
+  dial.scrub(-0.24)
+  jobs.get(2)!()
+  await Promise.resolve()
+  jobs.get(1)!()
+  await Promise.resolve()
+  expect(dial.advance(performance.now()).turn).toBeCloseTo(-0.48)
+  dial.step(0, false)
+  expect(dial.advance(performance.now() + 1600)).toMatchObject({ index: 0, turn: 0, active: false })
 })

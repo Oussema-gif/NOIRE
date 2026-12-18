@@ -18,6 +18,7 @@ for scent in oud veil rouge; do
     -gravity North -font "$font" -fill '#fff1db' -kerning 10 -pointsize 24 -annotate +0+750 "$name" \
     -pointsize 17 -kerning 7 -annotate +0+1026 'EAU DE PARFUM' \
     -quality 93 "$out/$scent-glass.webp"
+  magick "$out/$scent-glass.webp" -resize 480x -quality 90 "$out/$scent-print.webp"
   magick "$base.png" -strip -quality 89 "$out/$scent.webp"
   magick "$base.png" -gravity East -crop 75%x100%+0+0 +repage -resize '850x' -quality 84 "$out/$scent-small.webp"
   if test -f "$base-matter.png"; then

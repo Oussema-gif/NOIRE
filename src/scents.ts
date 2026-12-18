@@ -5,7 +5,11 @@ export const scents = [
     chapter: 'The Darkness',
     tilt: 10,
     specimen: 2,
-    focus: [[22, 62], [30, 40], [45, 70]],
+    focus: [
+      [22, 62],
+      [30, 40],
+      [45, 70],
+    ],
     notes: ['Oud', 'Amber', 'Smoked cedar'],
     details: [
       'The first impression is dark wood, split open to reveal a trace of leather.',
@@ -25,7 +29,11 @@ export const scents = [
     chapter: 'The Awakening',
     tilt: -9,
     specimen: 3,
-    focus: [[23, 40], [44, 62], [32, 77]],
+    focus: [
+      [23, 40],
+      [44, 62],
+      [32, 77],
+    ],
     notes: ['Bergamot', 'Vetiver', 'Cedar'],
     details: [
       'A small burst of bitter citrus, like the oil on your fingers after peeling a bergamot.',
@@ -45,7 +53,11 @@ export const scents = [
     chapter: 'The Desire',
     tilt: 12,
     specimen: 2,
-    focus: [[24, 27], [39, 74], [55, 58]],
+    focus: [
+      [24, 27],
+      [39, 74],
+      [55, 58],
+    ],
     notes: ['Black rose', 'Vanilla', 'Musk'],
     details: [
       'Velvety petals unfold slowly, with a dark edge of crushed fruit.',

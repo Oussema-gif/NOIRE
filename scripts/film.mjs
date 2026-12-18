@@ -54,6 +54,7 @@ try {
         true,
         scents[(index + (turn > 0 ? 1 : 2)) % 3].id,
       )
+      await Promise.all([...stage.querySelectorAll('.air img')].map((img) => img.decode()))
       stage.style.opacity = idx === undefined ? String(ease(time / 0.72) * ease((12 - time) / 0.65)) : 1
       const bottle = stage.querySelector('.flacon')
       bottle.style.scale = 1 + macro * 1.95
@@ -148,3 +149,20 @@ encode(
   '+faststart',
   'public/media/film.mp4',
 )
+
+execFileSync('ffmpeg', [
+  '-loglevel',
+  'error',
+  '-y',
+  '-ss',
+  '0.92',
+  '-threads',
+  '2',
+  '-i',
+  'public/media/film.mp4',
+  '-frames:v',
+  '1',
+  '-q:v',
+  '3',
+  'public/media/poster.jpg',
+])

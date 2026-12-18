@@ -3,6 +3,7 @@ import { indexOfScent, scents, wrap } from './scents'
 import { collection } from './collection'
 import { bindDrag } from './gesture'
 import { get, all, navigation, display } from './ui'
+import { story } from './story'
 import { sound } from './sound'
 
 const stage = get('.stage')
@@ -15,8 +16,6 @@ let frame = 0,
   my = 0,
   x = 0,
   y = 0,
-  drag = 0,
-  lean = 0,
   selected = -1,
   wasEnd: boolean | undefined
 const urlIndex = () => indexOfScent(new URLSearchParams(location.search).get('scent'))
@@ -26,17 +25,18 @@ function update() {
 const nav = navigation(signal)
 const ambience = sound(get('#sound'))
 const shot = director(stage, update)
-const dial = collection(urlIndex(), update)
+const dial = collection(urlIndex(), update, (index) => shot.prepare(scents[index]))
 const copy = get('.copy'),
+  discover = get('.discover'),
   cue = get('.explore'),
   kind = get('.kind')
-const still = get('.still'),
-  notes = get('#notes')
+let storyFrame = story()
 const header = get('header')
 const cinema = get<HTMLDialogElement>('#cinema')
 let distance = 0
 function resize() {
   distance = get('#collection').offsetHeight - stage.offsetHeight
+  storyFrame = story()
   shot.resize()
 }
 function apply(index: number) {
@@ -53,7 +53,7 @@ function apply(index: number) {
 function draw(t: number) {
   frame = 0
   const p = distance > 0 ? clamp(scrollY / distance) : 0
-  const intro = reduced.matches ? 0 : 1 - ease((t - start) / 1250)
+  const intro = reduced.matches ? 0 : 1 - ease((t - start) / 1080)
   const state = dial.advance(t)
   const changed = selected !== state.index
   if (changed) apply(state.index)
@@ -66,21 +66,18 @@ function draw(t: number) {
     cue.setAttribute('href', end || reduced.matches ? '#notes' : '#universe')
   }
   nav()
-  if (!reduced.matches) {
-    const offset = clamp((notes.offsetTop - scrollY) / innerHeight)
-    still.style.transform = 'scale(' + (1 + offset * 0.18) + ') translateY(' + offset * -4 + '%)'
-  } else still.style.transform = ''
+  storyFrame(reduced.matches, scents[selected].id)
   x += (mx - x) * 0.135
   y += (my - y) * 0.135
-  lean += (drag - lean) * 0.22
-  if (state.active || reduced.matches) lean = 0
-  const tilt = state.turn + lean
+  const tilt = state.turn
   copy.style.setProperty('--present', String(state.present))
   copy.style.setProperty('--shift', -tilt * 38 + 'px')
   const hidden = p > 0.26 && p < 0.75
   copy.inert = hidden
+  discover.style.visibility = state.present === 0 ? 'hidden' : ''
   stage.classList.toggle('macro', hidden)
   stage.toggleAttribute('data-turning', state.active)
+  stage.toggleAttribute('data-preparing', state.waiting)
   if (scrollY <= distance + stage.offsetHeight || changed || state.active)
     shot.render(
       p,
@@ -89,10 +86,9 @@ function draw(t: number) {
       x,
       y,
       false,
-      state.active ? scents[wrap(selected + Math.sign(tilt))].id : undefined,
+      tilt ? scents[wrap(selected + Math.sign(tilt))].id : undefined,
     )
-  if (intro || state.active || Math.abs(mx - x) + Math.abs(my - y) + Math.abs(lean - drag) > 0.002)
-    update()
+  if (intro || state.animating || Math.abs(mx - x) + Math.abs(my - y) > 0.002) update()
 }
 const step = (delta: number) => dial.step(delta, reduced.matches)
 all('.arrows button').forEach((button, i) => (button.onclick = () => step(i ? 1 : -1)))
@@ -102,8 +98,7 @@ bindDrag(
   step,
   (n) => {
     if (!reduced.matches) {
-      drag = n
-      update()
+      dial.scrub(n)
     }
   },
   (a, b) => {
@@ -136,12 +131,18 @@ window.addEventListener(
 )
 window.addEventListener('resize', resize, { signal })
 window.addEventListener('scroll', update, { passive: true, signal })
+const observeLayout = new ResizeObserver(() => {
+  storyFrame = story()
+  update()
+})
+observeLayout.observe(get('main'))
+signal.addEventListener('abort', () => observeLayout.disconnect(), { once: true })
 window.addEventListener('popstate', () => dial.select(urlIndex(), true), { signal })
 document.addEventListener('visibilitychange', () => ambience.pause(document.hidden), { signal })
 reduced.addEventListener(
   'change',
   () => {
-    mx = my = x = y = drag = lean = 0
+    mx = my = x = y = 0
     dial.select(dial.target(), true)
     wasEnd = undefined
     resize()
@@ -177,11 +178,15 @@ resize()
 const linkedSection = document.getElementById(location.hash.slice(1))
 const navigationEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
 if (linkedSection?.matches('main section, #universe') && navigationEntry?.type !== 'back_forward') {
-  window.addEventListener('pageshow', () => {
-    requestAnimationFrame(() => {
-      if (!signal.aborted && location.hash === '#' + linkedSection.id) {
-        linkedSection.scrollIntoView({ behavior: 'instant' })
-      }
-    })
-  }, { signal, once: true })
+  window.addEventListener(
+    'pageshow',
+    () => {
+      requestAnimationFrame(() => {
+        if (!signal.aborted && location.hash === '#' + linkedSection.id) {
+          linkedSection.scrollIntoView({ behavior: 'instant' })
+        }
+      })
+    },
+    { signal, once: true },
+  )
 }

@@ -47,8 +47,11 @@ try {
       touchPoints: type === 'touchEnd' ? [] : [{ x, y: 311 }],
     })
   await move('touchStart', 361)
-  for (let x = 357; x >= 201; x -= 12) await move('touchMove', x)
-  await move('touchEnd', 201)
+  for (let x = 357; x >= 141; x -= 9) {
+    await move('touchMove', x)
+    await pause(18)
+  }
+  await move('touchEnd', 141)
   await pause(2600)
   await page.locator('[aria-label="Next fragrance"]').tap()
   await pause(2550)
@@ -58,11 +61,13 @@ try {
   await pause(1800)
   await scroll('notes', 1050)
   await page.locator('summary').first().tap()
-  await pause(1700)
+  await pause(1600)
+  await page.locator('summary').nth(1).tap()
+  await pause(1450)
   await scroll('house', 1250)
   await pause(1600)
   await scroll('invitation', 1300)
-  await pause(2100)
+  await pause(2450)
   await ctx.close()
   await page.video().saveAs(dir + '/interactions.webm')
 } finally {

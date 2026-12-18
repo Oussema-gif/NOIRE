@@ -202,3 +202,133 @@ test('secondary media loads near the scene and follows selection', async ({ page
     .poll(() => page.locator('#house img').evaluate((el) => (el as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(1000)
 })
+
+test('held drag, reverse and release preserve registration', async ({ page }) => {
+  await page.goto('/')
+  await page.mouse.move(960, 392)
+  await page.mouse.down()
+  await page.mouse.move(661, 392, { steps: 9 })
+  await expect(page.locator('.air .pane')).toHaveCount(2)
+  await expect(page.locator('.discover')).toBeHidden()
+  await expect(page.locator('.copy')).toHaveCSS('opacity', '0')
+  await expect(page.locator('h1')).toHaveText('Midnight Oud')
+  await page.mouse.move(1160, 392, { steps: 10 })
+  // The stage has a relative src, the lens inherits its resolved URL.
+  await expect
+    .poll(() =>
+      page
+        .locator('.air img')
+        .evaluateAll(
+          (images) =>
+            images.filter(
+              (img) =>
+                (img as HTMLImageElement).src === new URL('/media/rouge.webp', location.origin).href,
+            ).length,
+        ),
+    )
+    .toBe(2)
+  await page.mouse.up()
+  await matches(page, 2)
+  await expect(page.locator('.air img')).toHaveCount(1)
+  await expect(page.locator('.air img')).toHaveAttribute('src', '/media/rouge.webp')
+  await expect(page.locator('.air img')).toHaveCSS('clip-path', 'none')
+})
+
+test('a delayed asset keeps the visible selection coherent and can be superseded', async ({ page }) => {
+  let resume = () => {}
+  const ready = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  await page.route('**/veil-glass.webp', async (route) => {
+    await ready
+    await route.continue()
+  })
+  await page.goto('/')
+  await page.keyboard.press('ArrowRight')
+  try {
+    await expect(page.locator('.stage')).toHaveAttribute('data-preparing', '')
+    await page.waitForTimeout(1150)
+    await expect(page.locator('h1')).toHaveText('Midnight Oud')
+    await page.locator('.rail button').nth(2).click()
+    await matches(page, 2)
+  } finally {
+    resume()
+  }
+  await page.waitForTimeout(320)
+  await matches(page, 2)
+})
+
+test('material focus, compact layout, full collection and return', async ({ page }) => {
+  await page.setViewportSize({ width: 430, height: 932 })
+  await page.goto('/?scent=rouge')
+  await expect(page.locator('.vessel img[src]')).toHaveCount(0)
+  await page.locator('.discover').click()
+  await expect(page.locator('#notes')).toBeInViewport({ ratio: 0.85 })
+  await expect(page.locator('.inscription')).toHaveText('Rouge Éternel')
+  const notes = page.locator('summary')
+  const title = page.locator('#notes h2')
+  const y = await title.evaluate((el) => el.getBoundingClientRect().top + scrollY)
+  for (let i = 0; i < 3; i++) {
+    await notes.nth(i).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('details[open]')).toHaveCount(1)
+    await expect(page.locator('details[open] p')).toHaveText(scents[2].details[i])
+    await expect(page.locator('.study')).toHaveClass(/examining/)
+    expect(await title.evaluate((el) => el.getBoundingClientRect().top + scrollY)).toBeCloseTo(y, 0)
+  }
+  await page.locator('#invitation').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+  await expect
+    .poll(() =>
+      page
+        .locator('.vessel img')
+        .evaluateAll((images) => images.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length),
+    )
+    .toBe(6)
+  for (const size of [
+    [360, 800],
+    [390, 844],
+    [430, 932],
+    [768, 1024],
+    [1280, 720],
+    [1440, 900],
+    [1920, 1080],
+  ]) {
+    await page.setViewportSize({ width: size[0], height: size[1] })
+    await page.locator('#invitation').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+    await expect(page.locator('.trio')).toBeInViewport({ ratio: 0.95 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  }
+  await page.locator('footer a').last().click()
+  await expect(page.locator('h1')).toBeInViewport()
+  await matches(page, 2)
+})
+
+test('reduced motion waits for the glass and disables moving indicators', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let resume = () => {}
+  const ready = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  await page.route('**/veil-glass.webp', async (route) => {
+    await ready
+    await route.continue()
+  })
+  await page.goto('/')
+  await page.keyboard.press('ArrowRight')
+  try {
+    await expect(page.locator('.stage')).toHaveAttribute('data-preparing', '')
+    await page.waitForTimeout(100)
+    await expect(page.locator('h1')).toHaveText('Midnight Oud')
+    await expect(page.locator('.flacon img')).toHaveAttribute('src', '/media/oud-glass.webp')
+  } finally {
+    resume()
+  }
+  await matches(page, 1)
+  expect(
+    await page
+      .locator('.rail button')
+      .first()
+      .evaluate((el) => getComputedStyle(el, '::after').transitionDuration),
+  ).toBe('0s')
+  await expect(page.locator('.air .pane')).toHaveCount(0)
+})

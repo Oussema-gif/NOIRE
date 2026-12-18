@@ -3,11 +3,17 @@ import { gesture } from './scents'
 export function bindDrag(
   node: HTMLElement,
   change: (offset: number) => void,
-  lean: (n: number) => void,
+  scrub: (n: number) => void,
   point: (x: number, y: number) => void,
   signal: AbortSignal,
 ) {
   let drag: { x: number; y: number; id: number } | undefined
+  function cancel() {
+    if (drag) change(0)
+    drag = undefined
+  }
+  node.addEventListener('pointercancel', cancel, { signal })
+  node.addEventListener('lostpointercapture', cancel, { signal })
   node.addEventListener(
     'pointerdown',
     (event) => {
@@ -22,8 +28,8 @@ export function bindDrag(
     (event) => {
       if (drag?.id === event.pointerId) {
         const delta = event.clientX - drag.x
-        if (Math.abs(delta) > Math.abs(event.clientY - drag.y))
-          lean(Math.max(-0.33, Math.min(0.33, -delta / node.clientWidth)))
+        if (Math.abs(delta) >= Math.abs(event.clientY - drag.y))
+          scrub(-delta / Math.min(720, node.clientWidth * 1.18))
       } else if (event.pointerType === 'mouse') {
         point((2 * event.clientX) / node.clientWidth - 1, (2 * event.clientY) / node.clientHeight - 1)
       }
@@ -36,16 +42,7 @@ export function bindDrag(
       if (drag?.id !== event.pointerId) return
       const delta = gesture(event.clientX - drag.x, event.clientY - drag.y, node.clientWidth)
       drag = undefined
-      if (delta) change(delta)
-      lean(0)
-    },
-    { signal },
-  )
-  node.addEventListener(
-    'lostpointercapture',
-    () => {
-      drag = undefined
-      lean(0)
+      change(delta)
     },
     { signal },
   )
