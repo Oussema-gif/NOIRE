@@ -14,26 +14,35 @@
     <script type="module" src="/src/main.ts"></script>
     <noscript
       ><style>
+        /* Vite places the production stylesheet after this fallback. */
         #collection {
-          height: 100svh;
+          height: 100svh !important;
         }
         .controls,
         .rail,
         header button,
-        .discover,
         .film,
-        .still {
-          display: none;
+        .study img,
+        .inscription,
+        #house img[data-src] {
+          display: none !important;
         }
         .flacon {
           transform: rotate(10deg);
         }
-        #notes {
-          min-height: 50svh;
+        .study {
+          background: url('/media/notes-oud.webp') 30% center / cover;
         }
-        .score {
-          width: 80%;
-          margin: 10vh auto;
+        .notes-list p {
+          font:
+            450 clamp(16px, 1.3vw, 22px)/1.7 Manrope,
+            sans-serif;
+        }
+        #house noscript {
+          display: contents;
+        }
+        .tableau {
+          --atmosphere: url('/media/oud.webp');
         }
       </style></noscript
     >
@@ -141,8 +150,16 @@
         <img
           loading="lazy"
           alt="Midnight Oud with its embossed black NOIRÉ carton"
+          class="house-print"
           data-src="/media/house.webp"
         />
+        <noscript>
+          <img
+            class="house-print"
+            src="/media/house.webp"
+            alt="Midnight Oud with its embossed black NOIRÉ carton"
+          />
+        </noscript>
       </section>
       <section id="invitation" aria-label="Invitation">
         <div
@@ -150,7 +167,19 @@
           role="img"
           aria-label="Midnight Oud, Emerald Veil and Rouge Éternel reflected in dark polished stone"
         >
-          <div class="trio"></div>
+          <div class="trio">
+            <noscript>
+              <div class="vessel oud">
+                <img src="/media/oud-print.webp" alt="" /><img src="/media/oud-print.webp" alt="" />
+              </div>
+              <div class="vessel veil">
+                <img src="/media/veil-print.webp" alt="" /><img src="/media/veil-print.webp" alt="" />
+              </div>
+              <div class="vessel rouge">
+                <img src="/media/rouge-print.webp" alt="" /><img src="/media/rouge-print.webp" alt="" />
+              </div>
+            </noscript>
+          </div>
         </div>
         <h2>The art of being<br /><em>unforgettable.</em></h2>
         <a class="line" href="#collection"><span>Return to collection</span></a>

@@ -332,3 +332,39 @@ test('reduced motion waits for the glass and disables moving indicators', async 
   ).toBe('0s')
   await expect(page.locator('.air .pane')).toHaveCount(0)
 })
+
+test('the static campaign keeps the prints and native links without inactive controls', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  try {
+    await page.goto('/')
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 844 })
+      await expect(page.locator('header button:visible, main button:visible')).toHaveCount(0)
+      await expect(page.locator('#collection')).toHaveCSS('height', '844px')
+      await expect(page.locator('.flacon img')).toBeVisible()
+      await page.locator('.discover').click()
+      await expect(page.locator('#notes')).toBeInViewport()
+      const notes = page.locator('#notes noscript p')
+      await expect(notes).toBeVisible()
+      const description = await notes.innerText()
+      for (const scent of scents) expect(description).toContain(scent.name)
+      await expect(page.locator('#house img:visible')).toHaveCount(1)
+      await expect(page.locator('.vessel img:visible')).toHaveCount(6)
+      await expect
+        .poll(() =>
+          page
+            .locator('main img:visible')
+            .evaluateAll((images) =>
+              images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
+            ),
+        )
+        .toBe(true)
+      await page.locator('#invitation .line').click()
+      await expect(page.locator('h1')).toBeInViewport()
+    }
+  } finally {
+    await page.close()
+  }
+})

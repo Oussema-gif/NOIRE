@@ -662,7 +662,7 @@ header.contrast:before {
 }
 .study,
 .still,
-.essay + img {
+.house-print {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1082,7 +1082,7 @@ body:has(dialog[open]) {
   #house {
     flex-direction: column-reverse;
   }
-  .essay + img {
+  .house-print {
     height: 52svh;
     object-position: right;
     position: relative;
@@ -1180,7 +1180,7 @@ header:before {
     font-size: clamp(16px, 1.38vw, 32px);
   }
 
-  .essay + img {
+  .house-print {
     object-position: 36% center;
   }
   .essay {
@@ -1188,7 +1188,7 @@ header:before {
   }
 }
 @media (min-aspect-ratio: 1.001) and (max-aspect-ratio: 1.45) {
-  .essay + img {
+  .house-print {
     width: 65%;
     left: auto;
     object-position: 74% center;
@@ -1222,7 +1222,7 @@ header:before {
   .essay p {
     font-size: 14px;
   }
-  .essay + img {
+  .house-print {
     width: 65%;
     left: auto;
     object-position: 78% center;
