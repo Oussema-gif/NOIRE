@@ -11,7 +11,8 @@ Priority order reflects the pilot gate. Every input is stored locally with its p
 | 5 | veil.png and veil-matter.png | equivalent veil files | forest, leaves, drops |
 | 6 | rouge.png and rouge-matter.png | equivalent rouge files | oxblood silk and individual petals |
 | 7 | house.png, notes-*.png | media/house.webp and notes-*.webp | carton, macro materials and expandable notes |
-| 8 | scripts/film.mjs | media/film.webm and film.mp4 | opt-in campaign short |
+| 8 | scripts/film.mjs | media/film.webm, film.mp4, poster.jpg | revised opt-in short and frame at 0.92 seconds |
+| 8a | scripts/media.sh and the three approved glass prints | media/{oud,veil,rouge}-print.webp | 480 px wide closing bottles, reflections and silhouette masks |
 | 9 | scripts/capture.mjs, record.mjs and boards.sh | docs/screenshots, docs/film, assets/generated | browser proof, genuine Reel, moodboard and product studies |
 
 The moodboard is [materials.jpg](../assets/generated/materials.jpg), the registration print is [family.jpg](../assets/generated/family.jpg) and the orbit sheet is [reference.jpg](../assets/generated/reference.jpg). Rebuild the contact prints with `bash scripts/boards.sh` after capturing.

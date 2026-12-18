@@ -1,6 +1,6 @@
 # NOIRÉ V2
 
-[Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Interaction Reel](docs/film/noire-reel.mp4) · [Campaign film](public/media/film.mp4) · [Browser captures](docs/screenshots) · [QA report](docs/QA_REPORT.md)
+[Play before and after](docs/refinement/compare.html) · [Review stills](docs/refinement/REVIEW.md) · [Portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) · [Interaction Reel](docs/film/noire-reel.mp4) · [Campaign film](public/media/film.mp4) · [Browser captures](docs/screenshots) · [QA report](docs/QA_REPORT.md)
 
 ![Midnight Oud opening at 1440 by 900](docs/screenshots/1440-oud.jpg)
 
@@ -27,9 +27,9 @@ Serve only `dist/` over HTTP at a domain root. The accepted artwork and film are
 ## Explore
 
 - Move the pointer over the glass. Scroll into the bevel and back out, or choose **Scroll to explore** for the second pose.
-- Swipe, drag, press Left or Right, use the arrow buttons or select 01, 02 or 03. Link directly with `?scent=oud`, `?scent=veil` or `?scent=rouge`. Append `#notes` or `#house` to land at that section.
+- Drag slowly across the glass and pause to see the two atmospheres meet. Reverse to unwind the turn or release to finish. You can also swipe, press Left or Right, use the arrow buttons or select 01, 02 or 03. Link directly with `?scent=oud`, `?scent=veil` or `?scent=rouge`. Append `#notes` or `#house` to land at that section.
 - Use Tab to reach the skip link. Enter or Space opens a note. Escape closes the mobile menu or film. Sound starts only by request. The film and Reel are silent.
-- Reduced motion removes the long camera move and uses direct changes. Without WebGL, the isolated photograph follows the composition. With scripts disabled the opening and a written list of all three compositions remain.
+- Reduced motion removes the long camera move and uses direct changes. Without WebGL, the isolated photograph follows the composition. With scripts disabled, native links still reach the material study, written descriptions, packaging and three-bottle closing shot.
 
 ## Check a build
 
@@ -43,10 +43,13 @@ npm run e2e
 
 Browser checks use a single worker and the three Playwright engines. On a supported host without the matching browsers, use `npx playwright install chromium firefox webkit` after installing the pinned dependencies. The tests start preview or reuse an existing server on port 4173. Stop an unrelated server on that port before testing. A development server serves different assets.
 
-For evidence capture, leave production preview running in another terminal. The following commands replace the corresponding local reports and recordings. Run them separately. The default URL can be overridden with `BASE_URL`.
+For evidence capture, leave production preview running in another terminal. The following commands replace the corresponding local reports and recordings. Run them separately. Profile against the default preview at port 4173. The other browser scripts also accept `BASE_URL`. Use a fresh output directory for comparisons.
 
 ```sh
+mkdir -p .work
 npm run measure
+node scripts/profile.mjs .work/profile.json
+node scripts/tour.mjs .work/comparison
 node scripts/contrast.mjs
 npm run capture
 npm run record
@@ -76,6 +79,7 @@ wk="$(mktemp -d)"
 | Signed transition position and media staging | src/collection.ts |
 | Input, accessibility, focus, section navigation and audio | src/gesture.ts, src/ui.ts and src/sound.ts |
 | Frame scheduling, current selection, history and lifecycle | src/main.ts |
+| Scroll through materials, packaging and final group | src/story.ts |
 | Camera, lighting, mesh and texture registration | src/director.ts and src/glass.ts, .vert and .frag |
 | Production, capture and verification | scripts/, tests/ and src/collection.test.ts |
 

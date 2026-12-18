@@ -17,7 +17,7 @@ archive="noire-v2-$(date +%Y%m%d-%H%M%S).zip"
 unzip -tq "$archive"
 ```
 
-The delivered `noire-v2-static.zip` has 37 files and a size of 15,225,069 bytes. SHA-256 is `4ded0dd21da0c51bdaa8cd432c2fbffd116b1aa169dcf553a8efb68977ba1f65`. The extracted files matched the fresh production build byte for byte. This checksum identifies this archive only. Modification times can change a rebuilt ZIP.
+The delivered `noire-v2-static.zip` has 41 files and a size of 15,381,060 bytes. SHA-256 is `45896d589eb8fc5241d2511d49114e6d373c5bb8f88b37fc938577e02e40be67`. The extracted files matched the fresh production build byte for byte. This checksum identifies this archive only. Modification times can change a rebuilt ZIP.
 
 ## Netlify target
 The included netlify.toml sets the build command, Node version, npm flags and publish directory. Checked against the [Vite static deploy guide](https://vite.dev/guide/static-deploy.html), [file configuration](https://docs.netlify.com/build/configure-builds/file-based-configuration/) and [headers](https://docs.netlify.com/manage/routing/headers/). For a repository-based deployment keep that file at the project root. For artifact-only hosting configure its headers separately. Cache fingerprinted assets long-term and revalidate the stable media filenames. Keep same-origin script, media and font access and permit inline styles used by the camera. Support byte ranges, video/webm, video/mp4, image/webp and font/woff2.

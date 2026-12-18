@@ -1,77 +1,78 @@
-# Release review • 18 December 2026
+# NOIRÉ V2 · Release review · 18 December 2026
 
-The local production build and archive passed the release checks. The site is unpublished. The sources, encodes and browser captures are retained separately. There are no pending production jobs.
+[Comparison viewer](refinement/compare.html) · [Matched recordings and stills](refinement/REVIEW.md) · [Interaction Reel](film/noire-reel.mp4) · [Portfolio](PORTFOLIO_CASE_STUDY.md) · [Deployment](DEPLOYMENT.md)
+
+The original release is preserved at Git tag `v2-before-refinement` (50288b6), including the earlier QA report. The refined site is local and unpublished. The static package contains only the build. Source photographs, prompts, portfolio recordings and test evidence remain outside it.
 
 ## Verification
 
-| Check | Evidence |
+| Check | Result |
 |---|---|
-| `npm run lint`, `npm run typecheck`, `npm run build` | All exited successfully. Vite emitted 17.18 kB of application JavaScript, 7.89 kB gzip. |
-| `npm test` | 6 of 6 passed. Wraparound, identity at the cut, resting states, gesture intent, mesh bounds and media budgets. |
-| `npm run e2e` | 29 of 29 passed in 1.3 minutes on the repeat release run. One worker, no retries. Chromium 11, Firefox 9, WebKit 9. |
-| `npm run e2e -- --project=chromium --grep 'reversible camera' --repeat-each=3` | 3 of 3 passed after the reload correction. A further two full three-engine runs passed. |
-| axe-core 4.14.1 | No reported violations in WCAG 2.0 and 2.1 A and AA rule sets on the reduced-motion entry page at 1440 × 900 and 390 × 844 in each engine. |
-| `node scripts/contrast.mjs` | All three openings at the five requested widths met the probe thresholds. The lowest sampled ratio was 4.83 to 1 for the Emerald Veil selector at 1920. [Readings](contrast.json) |
-| Archive and hosting | Tested ZIP integrity and compared all 37 files with a fresh build. Served the extracted tree with locally applied TOML headers. A 390 × 844 Chromium session opened Emerald Veil at its notes, decoded the image, returned home, changed to Rouge Éternel, played video and restored focus on Escape. No page or console errors. |
+| `npm run lint`, `npm run typecheck`, `npm run build` | Passed. Vite 8.4.2 built 20.24 kB of application JavaScript, 9.26 kB gzip, and 19.58 kB of CSS, 5.95 kB gzip. The original JavaScript was 17.18 kB, 7.89 kB gzip. No dependency change. |
+| `npm test` | 8 of 8 passed. Wraparound, inscription at the cut, resting poses, swipe intent, mesh bounds, media budgets, held turns and stale decode. |
+| `npm run e2e` | 44 of 44 passed in 2.0m. Chromium 16, Firefox 14, WPE WebKit 14. A previous command was interrupted during WebKit. These totals are from the complete rerun. |
+| `npm run e2e -- --grep 'the static campaign'` | 3 of 3 passed. Scripts disabled, at 390 and 1440 in each engine. |
+| axe-core 4.14.1 | No violations reported by WCAG 2.0 and 2.1 A and AA rules on the reduced-motion entry page at 1440 × 900 and 390 × 844 in each engine. |
+| `node scripts/contrast.mjs` | [21 of 21 compositions](contrast.json) met the thresholds. The lowest sampled ratio was 4.88 to 1 on the Midnight Oud sound control at 390 × 844. |
+| `npm run capture` | 148 browser stills including seven intermediate frames at each of seven widths. |
+| `unzip -tq noire-v2-static.zip` | Passed. All 41 files matched the build byte for byte. The extracted copy passed a separate Chromium check with the configured headers. |
 
-The suite ran with Playwright 1.65.2 on Fedora 45, headless Chromium 159.0.8154.6, Firefox 159.0 and WPE WebKit 27.2. The first WebKit launch lacked ICU 74 and JPEG 8. An isolated [launcher](../scripts/fedora-webkit.sh) supplied only the missing runtime libraries. No system packages changed. An earlier in-app browser navigation timed out, so Playwright supplied the browser evidence.
+Playwright 1.65.2 ran on Fedora with one worker and zero retries. The optional [isolated launcher](../scripts/fedora-webkit.sh) supplied ICU 74 and JPEG 8 for WPE WebKit. It changes no system packages. The [shared scenarios](../tests/experience.spec.ts) include direct entry, focus, menu, all scent controls, rapid reversal, interrupted drag, resize, orientation, vertical travel, reduced motion at runtime, deep links, reload, film seeking and dismissal, audio, WebGL and media failure, deferred photos, group shot and return. Unexpected console and page errors fail ordinary scenarios. Deliberate media failure permits expected resource errors. [Chromium](../tests/chromium.spec.ts) also exercises touch intent and loss and recovery of the WebGL context.
 
-The nine [shared tests](../tests/experience.spec.ts) per engine include skip link, keyboard focus, anchors, mobile menu, all scents, repeated direction changes, drag during resize, landscape, reverse travel, motion preference changes, fragment reload, sound, seeking, dismissal, an unavailable WebGL context, invalid media responses and lazy image decoding. Unexpected browser errors fail ordinary scenarios. The invalid-media case allows expected resource errors. [Chromium additionally tests](../tests/chromium.spec.ts) touch swipe versus native vertical panning and a forced WebGL loss, change of scent and successful restoration.
+The archive check opened Emerald Veil at its notes, decoded the photograph, returned home, switched to Rouge Éternel, verified active glass rendering, played the film, and restored keyboard focus on Escape. No console or page errors were observed. Root and query HTML returned 200. MP4, WebM, the glass and the finishing print served the requested 101-byte ranges with 206 and expected content types.
 
-A separate instrumented Chromium check at 1440 and 390 verified keyboard activation of Sound, a running audio context, the first oscillator moving from 110 Hz toward 130.81 Hz on Emerald Veil, keyboard shutoff and a closed context. The page requested zero further animation frames during a 500 ms idle sample at both sizes. The disabled-script check showed the static opening and the written note sets. Listening quality on real speakers remains untested.
+## Findings and corrections
 
-The contrast probe registers visible strokes by comparing white and black renders, then samples the background with those strokes hidden. It uses the intended bone ink, no text shadows and thresholds of 4.5 for ordinary type and 3 for large display type. It covers resting compositions. Partial opacity, changing imagery, every possible pointer position, real assistive technology and full WCAG conformance remain outside this measurement.
+- The prototype exposed a discontinuity at release. A single signed turn now follows the pointer. An independent review caught a cap rim flip, a moving indicator in reduced motion, an early change before decode and a hidden link that stayed active. The reviewer rechecked all four fixes. [The review shows the affected frames](refinement/REVIEW.md).
+- The first extended run passed 38 of 41 scenarios. The new held-drag test counted only relative image source attributes, while equivalent URLs appeared in relative and absolute form. The corrected assertion checks the exact pair of resolved URLs. The existing checks were retained. All 41 subsequently passed, including a repeat after the contrast adjustment.
+- The Emerald Veil selector at 1280 × 720 read 4.47 to 1 after the typography changes. A small increase in the right edge shading brought it to 5.79. The probe compares white and black renders, then measures the pixels behind visible strokes using the intended bone ink with text shadow removed. It checks 4.5 for ordinary type and 3 for large headings. The results cover resting states, with no assertion about every intermediate opacity or pointer position.
+- A follow-up check used the visible paragraph inside the no-script fallback because the parent text matcher omitted it. Screenshots exposed inactive controls and an empty carton image. The generated stylesheet took precedence over the fallback. The static version now hides unavailable actions, keeps the native Discover link and loads the material, carton and closing images. See [phone notes](refinement/after/390-static-notes.jpg), [desktop carton](refinement/after/1440-static-house.jpg) and [phone closing](refinement/after/390-static-invitation.jpg). This adds one scenario per engine.
+- A separate Chromium check focused Sound and pressed Enter. The context ran and the first oscillator changed from 110 to 130.79 Hz when Emerald Veil settled. Space closed the context. During a further 500 ms at rest the app requested zero frames at both 1440 and 390. This checked signal state, with no listening test on physical speakers.
 
-## Performance
+## Local measurements
 
-[Raw trace summary](performance.json) from `npm run measure` against the Vite production preview on 16 December. The release rebuild matched the same static files. Each viewport used one fresh headless Chromium context, DPR 1, loopback networking and no artificial throttling. Four interactions followed a 1.8 second initial collection window, then wheel input moved the camera forward and back. The optional film probe ran last.
+The [original build](refinement/before/performance.json) and [final build](performance.json) used the same `npm run measure` script in headless Chromium 159.0.8154.6, DPR 1, one fresh context per size, loopback network and no artificial throttling. Each sample includes 1.8 seconds before input, three clicks, a keyboard selection, forward and reverse wheel input, then a separate seek test. Counts include request overhead. The optional film is excluded from the transfer columns.
 
-| Viewport | Initial transfer | After interaction | LCP | CLS | Longest measured interaction |
-|---|---:|---:|---:|---:|---:|
-| 1440 × 900 | 548,788 B | 1,599,566 B | 208 ms | 0.000071 | 48 ms |
-| 390 × 844 | 496,230 B | 1,407,020 B | 76 ms | 0.001214 | 24 ms |
+| Build and viewport | Initial transfer | After switching and scroll | LCP | CLS | Longest interaction | Switching / scroll |
+|---|---:|---:|---:|---:|---:|---:|
+| Original, 1440 × 900 | 548,788 B | 1,599,566 B | 208 ms | 0.000071 | 40 ms | 56 / 54 Hz |
+| Original, 390 × 844 | 496,230 B | 1,407,020 B | 68 ms | 0.001214 | 24 ms | 59 / 60 Hz |
+| Refined, 1440 × 900 | 551,636 B | 1,602,414 B | 228 ms | 0.000073 | 40 ms | 57 / 54 Hz |
+| Refined, 390 × 844 | 499,078 B | 1,409,868 B | 152 ms | 0.001233 | 24 ms | 59 / 60 Hz |
 
-The observed values fall within the brief's local targets. The interaction estimate uses the longest grouped Event Timing observation at a 16 ms threshold. The LCP candidates were the wood fragment on desktop and the portrait background on mobile. The WebGL canvas is outside that measure. These numbers cannot establish full visual readiness or predict field Core Web Vitals.
+The refined run meets the brief's numerical targets under these conditions. Initial transfer increased by 2,848 bytes on desktop and 2,848 bytes on phone. Both finished 12 requests including the document before interaction. These single samples include normal run-to-run variation.
 
-- Mean animation callback rates during switching and scrolling were 52 and 52 Hz on desktop, 59 and 60 Hz at phone size. The corresponding 95th percentile frame gaps were 33 and 33 ms, then 17 and 17 ms. The worst desktop scroll gap was 83 ms. Some frames can drop.
-- A separate browser WebM probe landed at 3.0, 9.6 and 1.2 seconds in both viewports. Local seek events arrived in 14–29 ms. The interactive camera renders directly, so its response does not depend on those seek times.
-- Budget tests limit a landscape set with cutouts to 650,000 bytes and each opt-in encode to 10,000,000 bytes. The initial request set contained 12 completed entries at each width.
+- Chromium selected oud-0.webp on desktop and oud-small.webp on phone as the largest contentful paint. The WebGL canvas is outside that measurement. The interaction estimate takes the longest grouped Event Timing duration with a 16 ms reporting threshold. The script observed 4 groups on desktop and 4 on phone. This is a local proxy for INP. Field Core Web Vitals remain unmeasured.
+- Rates measure intervals between animation callbacks and include settling time. They cannot establish displayed frame rate. Desktop 95th-percentile gaps were 17 ms switching and 33 ms scrolling, with a worst gap of 83 ms. Phone values were 17 and 17 ms, with a worst gap of 50 ms. Occasional missed frames are possible.
+- WebM seek events arrived in 14–32 ms for 3.0, 9.6 and 1.2 seconds across the two local sessions. Only the opt-in film depends on video decoding.
 
-## Visual and motion review
+### Repeat visits to the same scenes
 
-[Browser capture directory](screenshots) · [Portrait comparison](../assets/generated/portrait.jpg) · [Pilot](film/pilot.webm) · [Raw browser recording](film/interactions.webm) · [Promotional Reel](film/noire-reel.mp4) · [Campaign film](../public/media/film.mp4)
+`node scripts/profile.mjs <output.json>` collects a separate run with forced garbage collection before each sample. The browser makes three switches, then visits the second pose, notes, packaging, invitation and opening twice in total. Compare the [original](refinement/before/profile.json), [prototype with full-size closing plates](refinement/motion/profile.json) and [release](refinement/after/profile.json).
 
-The 90 files include the listening and focus checks. The opening, all three scents, close approach, second pose, notes, packaging, closing and reduced-motion states were captured in Chromium at 1920 × 1080, 1440 × 900, 768 × 1024, 390 × 844, 360 × 800 and 844 × 390. The review used contact sheets and individual captures. Intermediate turns and the focused Sound control were also checked at [desktop](screenshots/1440-listening.jpg) and [phone](screenshots/390-listening.jpg) size. Menu captures cover tablet and both narrow widths. The main campaign recording predates the final explicit-fragment repair, which affects linked entry and reload.
+| Build and width | DOM image estimate, entry → last | JS heap, first → second tour | Nodes, first → second | Listeners, first → second | Long tasks, count / max | Long animation frames, count / max |
+|---|---:|---:|---:|---:|---:|---:|
+| Original, 1440 | 14.97 → 24.87 MiB | 1,078,332 → 1,101,132 B | 481 → 481 | 44 → 44 | 7 / 103 ms | 1 / 51 ms |
+| Original, 390 | 11.27 → 21.17 MiB | 1,081,692 → 1,102,016 B | 478 → 478 | 44 → 44 | 6 / 72 ms | 2 / 53 ms |
+| Refined, 1440 | 14.97 → 28.27 MiB | 1,179,112 → 1,202,472 B | 514 → 514 | 60 → 60 | 8 / 110 ms | 2 / 59 ms |
+| Refined, 390 | 11.27 → 24.57 MiB | 1,174,736 → 1,197,184 B | 511 → 511 | 60 → 60 | 4 / 72 ms | 0 / — |
 
-### Composition compared with the concept
+The estimate counts four bytes per pixel of distinct current DOM image sources. It excludes CSS backgrounds, detached staged images, canvas buffers, browser caches and GPU allocations. Smaller finishing prints removed about 8.6 MiB from the prototype at both sizes. The final composition adds about 3.4 MiB over the original tour. Node and listener counts stabilized after the first circuit. The heap changed slightly. Two circuits cannot rule out a long-session leak. Long tasks here can include instrumentation and forced collection.
 
-At 1586 × 992, the [design study](../assets/concept/opening.png) and [live opening](screenshots/1586-oud.jpg) use the same order, labels and relative zones. The wordmark sits at the upper left, with Collection, Scent Notes and The House centered, and Sound off at the right. The left-hand stack retains the diamond rule, classification, two-line roman and italic name, italic materials and Discover scent. The right edge carries 01 to 03. The base holds arrow rings, Scroll to explore and Play film. There is no additional copy over the opening.
+One WebGL draw uses a static mesh and one mipmapped texture. A low-power context preference, a 1.75 pixel ratio cap and 1,152 px normal or 1,400 px macro limits bound the buffer. This is a workload description. Direct GPU utilization, VRAM use and energy consumption were not measured.
 
-The live flacon is a little squarer at the heel. Its center sits around 62% across and 46% down, tilted about ten degrees. The lower timber moves farther left and a minor amber fleck is omitted to protect the reading area. The active controls have stronger strokes. The actual camera can now move through this set. Portrait puts the product above a single line of type, compresses navigation into the menu and uses a waveform for Sound. The cue leads to Scent Notes when motion is reduced. The second [story study](../assets/concept/story.png) informed the still life, craft image and paper palette. Final text and navigation were written and tested in HTML.
+## Browser and film evidence
 
-### What changed in review
+The [capture directory](screenshots) includes 1920 × 1080, 1440 × 900, 1280 × 720, 768 × 1024, 430 × 932, 390 × 844 and 360 × 800, plus 844 × 390 landscape and the 1586 × 992 opening. Review included contact sheets and individual frames of the opening, both turn directions, close approach, second pose, material selection, film, packaging, end, reduced motion and keyboard focus on [desktop Sound](screenshots/1440-listening.jpg) and [phone Sound](screenshots/390-listening.jpg).
 
-1. **Pilot.** A wood cutout crossed the type and fine cap lines shimmered on the phone. Applied the prop positioning class, moved the fragment, used mipmaps and corrected the type at the second pose. Checked the real Midnight Oud orbit in both directions and sampled the pilot recording.
-2. **Camera and crop.** Changing motion preferences could retain second-pose copy. The landscape carton had too little room. Reset the pose marker and revised portrait placement and short-screen cropping. The first film join also swung back to the front. Recomputed yaw near the narrow side, aligned the diagonal light boundary, rendered all 288 frames again and inspected both cuts in consecutive frames.
-3. **Reading and control.** Axe flagged accessible names that omitted visible numbers and sound state. Image highlights interfered with the lettering and selection rail. Added the missing labels, displaced a leaf and protected text near bright edges. Repeated axe in all engines and the 15 opening contrast probes. The menu, film and skip link retain keyboard focus cues.
-4. **Media and reload.** Off-screen scenes could fetch on entry. An observer now stages the notes and carton near their sections. Measured entry transfer fell from 873,471 to 548,788 bytes on desktop and from 916,253 to 496,230 on phone. The number rail withdraws during the close-up. Added image decode assertions. One Chromium reload with a motion preference change landed at the invitation. An explicit fragment is restored after page show, excluding back and forward traversal. Repeated the failing path and the full suite.
+`node scripts/tour.mjs <directory>` captured the matched mouse and touch tours. Both refined runs ended at scroll position zero with document widths of 1280 and 390 respectively. The [recordings](refinement/REVIEW.md) include a swipe or drag, a second selection, wraparound, rapid reversal, Vanilla opened, the campaign close and the return. `npm run record` captured an independent 24.68-second interaction Reel. The 540 × 960 browser source at 25 fps is scaled with Lanczos to 1080 × 1920 H.264. No frame interpolation, added soundtrack or substituted product shots.
 
-The Impeccable review flagged the sloped editorial headings, full-bleed images, the House section label and an initially empty deferred image. The first three support the art direction. The last is verified by the browser's decoded image width after approach. Three deliberately familiar conventions remain. Arrow rings could carry a pattern from the ribbed cap, the menu could show tiny material previews and the underlined action could echo the carton foil. The present controls leave room for the glass and preserve recognizable keyboard and touch targets.
+The comparison viewer was checked locally at 1340 × 820 and 390 × 844 in Chromium. Both recordings played and paused with the keyboard. The range control reached 17.6 seconds in both recordings and replayed from the end. Neither width had horizontal overflow or browser errors.
 
-### Comparison
+FFprobe and full FFmpeg decodes with error termination passed for all four matched tours, the original portrait recording, the Reel and both 1280 × 720 campaign encodes. The twelve-second campaign film has 288 frames at 24 fps. Review sampled it at 3 fps and inspected consecutive frames at both joins. Its opening and closing fade are intentional. The optional player has a poster. The Reel was sampled across the full duration and at 12 fps around the first turn. The tours and Reel were recorded with scripts enabled before the static fallback correction. That change preserved the scripted visuals. Sampling does not establish human review of every frame.
 
-| Dimension | Reference and V1 | Observed in V2 |
-|---|---|---|
-| Product and camera | The [reference](REFERENCE_ANALYSIS.md) holds a central object during quick changes. V1 keeps the glass tied to its wooden support during the approach. | The heel, cap, background and debris shift relative to one another. The [macro](screenshots/1440-macro-0.5.jpg) resolves to a [second position](screenshots/1440-universe.jpg) and reverses on scroll. |
-| Material and depth | The reference uses large fruit at several depths. V1 has cohesive photographic reflections at rest. | One front texture and a beveled mesh keep the inscription stable. Cedar moves across the lens, leaves lift and petals descend. The narrow side extrapolates the front edge. A manufacturer-supplied model would give more evidence for that view. |
-| Timing and continuity | The Reel has abrupt bursts of color and faster cuts. V1 dissolves between stills. | The [outgoing face](screenshots/1440-turn-2.jpg) turns through a [lit edge](screenshots/1440-turn-3.jpg) in a roughly one-second change. The name disappears during the cut. The three worlds use contrasting materials and a shared focal point. |
-| Interaction and mobile | The filmed screen cannot establish gesture reliability or reverse travel. | A real swipe, a tap, camera travel, a key change and an opened note appear in the recording. Portrait crops keep the cap below the menu. Reversal, repeated input and focus have independent test coverage. |
-| Campaign value | The reference demonstrates immediate visual recognition. V1 establishes the three-scent premise. | Product study, carton, optional film, live selector and recorded walkthrough give a prospect several ways to evaluate the work. The fictitious brand makes no sales claims. There is no audience or conversion study. |
+## Limits and next validation
 
-### Encodes and limits
+All 13 original PNGs and prompt files are unchanged. The cap and face use the master. The narrow sides are inferred from its bevels. There is no modeled rear, fluid simulation or volumetric smoke. A very slow image response may delay a change while leaving the previous selection available. When a requested file fails, its layer can be absent. Navigation and text remain usable.
 
-FFprobe and a full FFmpeg decode reported no corrupt frames for the pilot, the original interaction recording, the final Reel and both campaign encodes. Visual inspection sampled the 12-second film at 3 fps and examined the cuts around frames 90–101 and 186–197. The 22.48-second Reel was sampled across its length and at 10 fps around the turn. Sampling does not amount to human inspection of every frame.
-
-- The campaign edit uses VP9 WebM and H.264 MP4, 1280 × 720 at 24 fps. The silent portrait walkthrough uses a 540 × 960 browser source at 25 fps and a 1080 × 1920 H.264 distribution copy. A higher device scale produced gray padding. A 1080 CSS pixel viewport shrank the controls and text relative to the product. Both alternatives were rejected.
-- The flacon supports the intended camera arc. The side is inferred and the rear is unmodeled. The source image limits macro detail. Smoke and silk are composited still plates. There is no volumetric smoke or fluid simulation.
-- Phone sizes, touch and orientation are emulated. A physical iOS and Android pass, human screen-reader review, a live host, throttled mobile networks and field telemetry were unavailable in this release. WPE WebKit is distinct from Safari on a device. The next external validation would be to repeat the deep link, swipe, focus and playback checks on a staging URL and physical phones.
+No known blocking defect remains in the tested local release. Physical iOS and Android hardware, a human screen-reader pass, assistive input on those devices, a live CDN, constrained mobile networks and field measurements remain unverified. WPE WebKit is a local engine check. If staging is authorized, repeat deep entry, swipe, focus, playback and timing on physical devices before public release.

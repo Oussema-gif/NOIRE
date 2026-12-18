@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOIRÉ · The turn in the glass</title>
+    <style>
+      * { box-sizing: border-box }
+      :root { color-scheme: dark; background: #110c09; color: #fff1dc; accent-color: #e8b478 }
+      body { margin: 0 auto; width: min(94%, 1700px); font: 16px/1.55 Arial, sans-serif }
+      header, footer, .transport, .format { display: flex; align-items: center; gap: 1rem }
+      header, footer { justify-content: space-between; flex-wrap: wrap; padding: 1.1rem 0 }
+      header { border-bottom: 1px solid #543d2c }
+      .mark { font: 25px Georgia, serif; letter-spacing: .4em }
+      h1 { margin: 3vh 0 1vh; font: normal clamp(34px, 4.2vw, 78px)/1.12 Georgia, serif; letter-spacing: -.035em }
+      p { margin: 0 0 2vh; color: #d5c3ad; max-width: 70ch }
+      button, a { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; color: inherit }
+      button { background: transparent; border: 0; padding: .5rem .15rem; font: inherit; border-bottom: 1px solid transparent }
+      .format, figcaption, .transport, footer { font-size: 12px; text-transform: uppercase; letter-spacing: .14em }
+      button { letter-spacing: inherit; text-transform: inherit }
+      a { text-underline-offset: .36em }
+      button[aria-pressed=true], button:hover, a:hover { color: #f5c38a; border-color: currentColor }
+      :focus-visible { outline: 2px solid #fff1dc; outline-offset: 3px }
+      .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6vw; margin: auto }
+      .pair.phone { width: min(100%, 60vh) }
+      figure { margin: 0; min-width: 0 }
+      figcaption { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0 }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #090605 }
+      .phone video { aspect-ratio: 390 / 844 }
+      .transport { padding: 1rem 0; font-variant-numeric: tabular-nums; border-bottom: 1px solid #543d2c }
+      #play { justify-content: center; background: #f6e5ce; color: #180e08; min-width: 90px }
+      #play:hover { background: #f5c38a }
+      input { flex: 1; min-width: 1em; height: 44px; cursor: pointer }
+      output { letter-spacing: .06em; min-width: 11ch; text-align: right }
+      footer { color: #dbcab5; gap: 1rem }
+      @media(max-width: 720px) {
+        .pair:not(.phone) { grid-template-columns: 1fr }
+        .format { gap: .65rem }
+        header { padding: .4rem 0; gap: 0 }
+        .mark { font-size: 20px; letter-spacing: .24em }
+        p { font-size: 14px }
+        .format, figcaption, footer { letter-spacing: .08em }
+        footer { gap: 0 }
+        .transport { gap: .65rem; padding: .5rem 0 }
+        #play { min-width: 62px }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mark">NOIRÉ</div>
+      <div class="format" role="group" aria-label="Recording format">
+        <button type="button" aria-pressed="true" data-width="1280">Desktop</button>
+        <button type="button" aria-pressed="false" data-width="390">Phone</button>
+      </div>
+    </header>
+    <main>
+      <h1>The turn in the <em>glass.</em></h1>
+      <p>Follow the first drag, then watch the petal, the vanilla flower and the closing reflection. Both tours use the same gestures. Timing varies slightly between recordings.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Original V2</figcaption>
+          <video muted playsinline preload="metadata" aria-label="Original browser tour" poster="before/1280-hero.jpg" src="before/1280.webm"></video>
+        </figure>
+        <figure>
+          <figcaption>Refined V2</figcaption>
+          <video muted playsinline preload="metadata" aria-label="Refined browser tour" poster="after/1280-hero.jpg" src="after/1280.webm"></video>
+        </figure>
+      </div>
+      <div class="transport">
+        <button type="button" id="play">Play</button>
+        <input type="range" min="0" max="22.76" step="0.04" value="0" aria-label="Position in both recordings in seconds" />
+        <output>0.0 / 22.8 s</output>
+      </div>
+      <p role="status"></p>
+    </main>
+    <footer>
+      <a href="before/1280.webm">Original tour</a>
+      <a href="../film/noire-reel.mp4">Campaign Reel</a>
+      <a href="after/1280.webm">Refined tour</a>
+    </footer>
+    <script>
+      const pair = document.querySelector('.pair')
+      const clips = [...document.querySelectorAll('video')]
+      const formats = [...document.querySelectorAll('[data-width]')]
+      const play = document.getElementById('play')
+      const seek = document.querySelector('input')
+      const time = document.querySelector('output')
+      const message = document.querySelector('[role=status]')
+      let running = false
+      let epoch = 0
+      function display(seconds) {
+        seek.value = seconds
+        time.value = seconds.toFixed(1) + ' / ' + Number(seek.max).toFixed(1) + ' s'
+      }
+      function stop() {
+        epoch++
+        running = false
+        clips.forEach(clip => clip.pause())
+        play.textContent = 'Play'
+      }
+      function setTime(seconds) {
+        stop()
+        for (const clip of clips) clip.currentTime = Math.min(clip.duration || seconds, seconds)
+        display(seconds)
+      }
+      function clock() {
+        if (!running) return
+        display(Math.max(...clips.map(clip => clip.currentTime)))
+        if (clips.every(clip => clip.ended)) stop()
+        else requestAnimationFrame(clock)
+      }
+      play.onclick = async () => {
+        if (running) return stop()
+        if (Number(seek.value) >= Number(seek.max) - 0.04) setTime(0)
+        const id = ++epoch
+        running = true
+        play.textContent = 'Pause'
+        message.textContent = ''
+        try {
+          await Promise.all(clips.filter(clip => !clip.ended).map(clip => clip.play()))
+          if (id === epoch) clock()
+        } catch {
+          if (id !== epoch) return
+          stop()
+          message.textContent = 'Playback unavailable. Try the individual tour links below in a browser with WebM support.'
+        }
+      }
+      seek.oninput = () => setTime(Number(seek.value))
+      for (const button of formats) {
+        button.onclick = () => {
+          stop()
+          message.textContent = ''
+          const width = button.dataset.width
+          formats.forEach(option => option.setAttribute('aria-pressed', String(option === button)))
+          pair.classList.toggle('phone', width === '390')
+          seek.max = width === '390' ? '22.36' : '22.76'
+          display(0)
+          clips.forEach((clip, i) => {
+            const base = (i === 0 ? 'before/' : 'after/') + width
+            clip.poster = base + '-hero.jpg'
+            clip.src = base + '.webm'
+            document.links[2 * i].href = base + '.webm'
+          })
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -25,3 +25,9 @@
 
 ## Distribution check, 18 December 2026
 The 540 × 960 touch walkthrough and its 1080 × 1920 distribution copy remain the accepted pair. A recording at doubled device scale padded the viewport with gray. A second attempt at a native 1080 CSS pixel width made supporting type too small relative to the frame. Both trial exports were excluded. No new imagery, paid work or generation jobs.
+
+## Cinematic refinement, 18 December 2026
+
+Rechecked the CLI, current workspace, credit balance and model capabilities. All 13 original PNGs and prompts were retained unchanged. The work needed precise, reversible motion and exact continuity of the existing inscriptions. An extra generated transition or group photograph would provide less control over those details. No new generations, reference uploads, purchases or pending jobs. Higgsfield credits consumed in this phase were zero.
+
+Re-rendered the local 288-frame campaign edit after correcting the cap projection and glass lighting. Extracted a poster from that edit. Derived three 480 px wide prints for the final group, and used each twice for its reflection. Captured the real touch walkthrough again after the motion and contrast changes. These derivatives are recorded in the [manifest](ASSET_MANIFEST.md).

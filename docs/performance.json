@@ -8,37 +8,37 @@
       "height": 900,
       "initial": {
         "completed": 12,
-        "encodedBodyBytes": 545188,
-        "transferBytes": 548788
+        "encodedBodyBytes": 548036,
+        "transferBytes": 551636
       },
       "switching": {
-        "intervalCount": 316,
-        "elapsedMs": 6083,
-        "meanRafHz": 52,
-        "p95GapMs": 33,
+        "intervalCount": 346,
+        "elapsedMs": 6100,
+        "meanRafHz": 57,
+        "p95GapMs": 17,
         "maxGapMs": 67
       },
       "scrollY": [
         1440,
         0
       ],
-      "lcpMs": 208,
-      "cls": 0.00007082991737397119,
-      "inpEstimateMs": 48,
+      "lcpMs": 228,
+      "cls": 0.0000727646899648491,
+      "inpEstimateMs": 40,
       "observedInteractions": 4,
       "lcpElement": "IMG",
       "lcpAsset": "oud-0.webp",
       "scrolling": {
-        "intervalCount": 147,
-        "elapsedMs": 2833,
-        "meanRafHz": 52,
+        "intervalCount": 151,
+        "elapsedMs": 2817,
+        "meanRafHz": 54,
         "p95GapMs": 33,
         "maxGapMs": 83
       },
       "afterInteraction": {
         "completed": 25,
-        "encodedBodyBytes": 1592066,
-        "transferBytes": 1599566
+        "encodedBodyBytes": 1594914,
+        "transferBytes": 1602414
       },
       "film": {
         "duration": 12,
@@ -48,7 +48,7 @@
           {
             "target": 3,
             "actual": 3,
-            "latencyMs": 17
+            "latencyMs": 14
           },
           {
             "target": 9.600000000000001,
@@ -68,12 +68,12 @@
       "height": 844,
       "initial": {
         "completed": 12,
-        "encodedBodyBytes": 492630,
-        "transferBytes": 496230
+        "encodedBodyBytes": 495478,
+        "transferBytes": 499078
       },
       "switching": {
-        "intervalCount": 357,
-        "elapsedMs": 6083,
+        "intervalCount": 359,
+        "elapsedMs": 6100,
         "meanRafHz": 59,
         "p95GapMs": 17,
         "maxGapMs": 50
@@ -82,23 +82,23 @@
         1352,
         0
       ],
-      "lcpMs": 76,
-      "cls": 0.0012142138051821122,
+      "lcpMs": 152,
+      "cls": 0.0012331858958880828,
       "inpEstimateMs": 24,
       "observedInteractions": 4,
       "lcpElement": "IMG",
       "lcpAsset": "oud-small.webp",
       "scrolling": {
-        "intervalCount": 171,
+        "intervalCount": 170,
         "elapsedMs": 2850,
         "meanRafHz": 60,
         "p95GapMs": 17,
-        "maxGapMs": 17
+        "maxGapMs": 33
       },
       "afterInteraction": {
         "completed": 25,
-        "encodedBodyBytes": 1399520,
-        "transferBytes": 1407020
+        "encodedBodyBytes": 1402368,
+        "transferBytes": 1409868
       },
       "film": {
         "duration": 12,
@@ -108,7 +108,7 @@
           {
             "target": 3,
             "actual": 3,
-            "latencyMs": 21
+            "latencyMs": 32
           },
           {
             "target": 9.600000000000001,
@@ -118,7 +118,7 @@
           {
             "target": 1.2000000000000002,
             "actual": 1.2,
-            "latencyMs": 18
+            "latencyMs": 19
           }
         ]
       }

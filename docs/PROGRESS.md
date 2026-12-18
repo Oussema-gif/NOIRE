@@ -22,3 +22,24 @@ Tagged 50288b6 before editing. Recorded both live tours, sampled the reference a
 ### Pass 1 • Art direction
 
 The three edited notes plates share the live scent name. Opening a note steers the crop into the material and keeps the heading stationary. The final frame stages three original packshots with individual inverted reflections. Rouge uses a more upright pose and revised petal placement. Eight viewport checks passed the horizontal overflow probe, including 430 × 932 and short landscape. Saved representative captures in docs/refinement/art. No new jobs or credit use. Next prototype the cut edge as a refracting lens, then tie the turn directly to drag distance.
+
+### Pass 2 • Motion prototype
+
+Tested the full drag range including reversal and release in both formats. Two magnified facets converge on the glass. The staged images become the scene nodes at the cut. The cap initially touched navigation and the light obscured the material. Reduced lift, scale and glare. Added a native-scroll response for the fragment, paper and group shot. 8 Vitest checks passed. The reviewer's consecutive frames show the cap rim changing slope as the face switches. Next correct cap orientation and the reduced-motion indicator, then recheck the same frames and finish pass 3. No generation jobs or credit use.
+
+### Pass 3 • Polish and release verification
+
+Corrected the cap projection, hidden action, reduced-motion indicators and deferred selection. The independent motion reviewer rechecked the four fixes. Preserved the 13 accepted PNGs and all note sets. Re-rendered the campaign encodes locally, extracted a poster and prepared smaller closing prints. No paid generations, credits spent, uploads or outstanding jobs.
+
+A new regression check initially failed in three engines because it compared relative and absolute image attributes. Corrected it to compare resolved URLs. The full suite passed. A later contrast probe found 4.47 at the Emerald selector on the 1280 wide opening. Increased shading near that edge. After an interrupted run, resumed with the saved production build. All 21 opening probes passed, including 5.79 at the corrected selector. Lint, typecheck, all eight unit tests, build and all 41 browser checks passed. The ZIP matches dist and passed local extraction, deep link, player and focus checks. Next finish the measured comparisons and decode the final Reel and both recordings.
+
+### Refined release complete • 18 December 2026
+
+The static fallback inspection exposed live-looking controls and a missing carton on a page without JavaScript. Fixed the production style precedence, retained native links, and restored the material photograph, carton and reflected trio. Added a no-script scenario that checks both widths and the actual visible image dimensions in all three engines. The targeted run passed 3 of 3. An interrupted full test command was rerun from the start.
+
+- `npm run lint`, `npm run typecheck`, `npm test` (8 of 8) and `npm run build` passed. The final `npm run e2e` passed 44 of 44 in 2.0 minutes, one worker, zero retries. Chromium 16, Firefox 14, WPE WebKit 14 with the local Fedora launcher. Axe returned no violations in the six entry checks.
+- `npm run capture` produced 148 stills. `node scripts/contrast.mjs` checked 21 opening compositions, minimum 4.88 to 1. Eight additional script-disabled captures sit beside the comparison media. The [viewer](refinement/compare.html) passed keyboard, playback, seeking, replay and width checks.
+- `npm run measure` and `node scripts/profile.mjs docs/refinement/after/profile.json` ran against the final build. At 1440 and 390, LCP was 228 and 152 ms, CLS 0.000073 and 0.001233, and the longest observed interaction was 40 and 24 ms. These are local samples. [QA](QA_REPORT.md) records occasional frame gaps, repeated-tour memory estimates and the full procedure.
+- `npm run record` produced the 24.68-second Reel. `node scripts/tour.mjs docs/refinement/after` captured both tour directions. FFmpeg fully decoded both campaign encodes, both portrait exports and all four comparison tours. The [release ZIP](DEPLOYMENT.md) has 41 files, 15,381,060 bytes and matches the production build. Repeated the local server test with configured headers after the fallback fix.
+
+All original art is retained. No pending jobs, credits consumed, external publication or known blocking defects. The side view is inferred, the portrait Reel is upscaled and the device tests are emulated. The exact next action for local review is to open [the preview](http://127.0.0.1:4173/) and hold a drag across the glass. Restart with `npm run preview -- --host 127.0.0.1 --strictPort` if necessary. A future authorized staging run should check physical phones, screen readers and live performance. Keep the source assets and presentation separate from the static release.
