@@ -79,3 +79,21 @@ No known blocking defect remains in the tested local release. Physical iOS and A
 
 ## V2.1.0 · 18 December 2026
 npm run lint, npm run typecheck, npm test (8/8), npm run build and npm run e2e (44/44, optional Fedora wrapper, 2.2 minutes) passed. npm audit returned 0 vulnerabilities. Extracted 44 files, 15,568,717 bytes zipped. 21 contrast probes minimum 4.88. Desktop/phone local LCP 248/164 ms. No known release blocker. Live hosting and devices untested. Use public/_headers for manual and connected builds. Older archive statistics above are historical.
+
+## Private downloads · 22 December 2026
+
+**Scope.** The repository moved to [Oussema-gif/NOIRE](https://github.com/Oussema-gif/NOIRE) with visibility unchanged. The website remains unpublished. [Offline downloads](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0) are separate from the HTTP build. The production measurements above refer to earlier builds.
+
+| Check | Result |
+| --- | --- |
+| `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` | Passed. 8 of 8 unit tests. The normal build does not include the offline texture script. |
+| `npm run e2e` with the local Fedora launcher | 44 of 44 in 1.9 minutes. Chromium 16, Firefox 14, WebKit 14. One worker, no retries. |
+| `npm run demos` and `unzip -tq` on each output | Both ZIPs passed. Collection contains 42 files, comparison 11. No source plates, private desk, configuration secrets or dependencies were packaged. |
+| Local file playback with the network disabled | Chromium, Firefox and WPE WebKit at 1440 × 900 and 390 × 844. All six collection runs and six viewer runs passed. |
+| README | GitHub's Markdown renderer retained the wordmark, picture sources and three expandable guides. In local previews of that output at 1000 and 390 px, all six images loaded, the reduced-motion preview selected the still, and all 51 repository link occurrences resolved. The three dev URLs selected the expected scents, including direct entry to Rouge Éternel notes. |
+
+Browser plugin not available. The project Playwright installation opened the extracted files directly, verified the page titles and headings, switched all three scents, opened sound and the film, checked Escape focus, read Vanilla and confirmed the closing images. Both players in the comparison advanced, paused and sought to 17 seconds. No outgoing HTTP requests or page errors were observed in the final offline pass. Chromium logged GPU readback warnings during desktop screenshot capture. The visual check covered the entry, turn, listening state, close-up, reverse scroll, notes and final composition at both widths.
+
+The first local build loaded the images but Chromium and WebKit blocked the masks used for reflected highlights. The downloadable build now embeds the three masks alongside the three WebGL textures. Firefox also reported a lookup of an empty section ID, fixed by checking the fragment first. The checks above were repeated on the corrected archives.
+
+For a manual repeat, extract both downloads, disconnect from the network, and open each `index.html` in a desktop browser. A ZIP preview cannot load its sibling files. Use a WebM-capable browser for the comparison. The sizes emulate phones and do not establish support for every mobile file viewer or real device.

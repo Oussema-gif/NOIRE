@@ -175,7 +175,7 @@ resize()
 
 // Some engines restore an old scroll offset on reload after resolving the fragment.
 // Resolve an explicit deep link against the final layout, leaving history traversal alone.
-const linkedSection = document.getElementById(location.hash.slice(1))
+const linkedSection = location.hash ? document.getElementById(location.hash.slice(1)) : null
 const navigationEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
 if (linkedSection?.matches('main section, #universe') && navigationEntry?.type !== 'back_forward') {
   window.addEventListener(

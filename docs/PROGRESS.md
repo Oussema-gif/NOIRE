@@ -46,3 +46,11 @@ All original art is retained. No pending jobs, credits consumed, external public
 
 ## V2.1.0 · 18 December 2026
 Updated release metadata, version, headers and local privacy exclusions. No creative changes or jobs. See QA_REPORT.md for fresh results. The private commercial desk is excluded from Git. Next approved deployment must build with SITE_ORIGIN set to the real HTTPS origin and serve only dist. No publication yet.
+
+## Private GitHub demos · 22 December 2026
+
+Renamed the existing GitHub repository to Oussema-gif/NOIRE and repointed origin. Retained private visibility and the v2.1.0 tag. The [README](../README.md) now contains a custom wordmark, a single-play recording with a reduced-motion still, desktop and phone captures, and direct links to both offline demos and films. The motion excerpt uses the existing 1280 px browser tour. All source art is unchanged. No generation, credit use, deployment or public site.
+
+`npm run demos` creates the two private ZIPs in `.work/demos/`. Only this build embeds the textures and masks for local file playback. The desktop and phone-width offline checks passed in Chromium, Firefox and WebKit after correcting local masks and the empty-fragment warning. Typecheck, lint, 8 unit tests, build, 44 browser tests and both archive integrity checks passed. See [QA](QA_REPORT.md) for exact results and limitations.
+
+For review, open the [private release](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0), extract the selected ZIP, then open `index.html`. No publication is authorized. No outstanding media jobs or known blocking defects in the tested browsers. Physical devices and mobile file handlers remain unverified.

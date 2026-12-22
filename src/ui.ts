@@ -1,3 +1,4 @@
+import { media } from './media'
 import { scents } from './scents'
 export const get = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 export const all = (s: string) => [...document.querySelectorAll<HTMLElement>(s)]
@@ -45,7 +46,7 @@ export function display(index: number) {
   function plate(selector: string, file: string) {
     const image = get<HTMLImageElement>(selector)
     image.hidden = false
-    image.dataset.src = '/media/' + file + '.webp'
+    image.dataset.src = media(file + '.webp')
     if (image.hasAttribute('src')) image.src = image.dataset.src
   }
   plate('.still', 'notes-' + s.id)
@@ -76,7 +77,7 @@ export function navigation(signal: AbortSignal) {
     vessel.className = 'vessel ' + s.id
     const bottle = new Image()
     bottle.alt = ''
-    bottle.dataset.src = '/media/' + s.id + '-print.webp'
+    bottle.dataset.src = media(s.id + '-print.webp')
     vessel.append(bottle, bottle.cloneNode())
     get('.trio').append(vessel)
   }
@@ -123,8 +124,8 @@ export function navigation(signal: AbortSignal) {
       status.hidden = true
       player.hidden = false
       const path = player.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4'
-      player.poster = '/media/poster.jpg'
-      player.src = '/media/film.' + path
+      player.poster = media('poster.jpg')
+      player.src = media('film.' + path)
       void player.play().catch(() => {
         /* Native controls remain available if autoplay is blocked. */
       })

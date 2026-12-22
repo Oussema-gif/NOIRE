@@ -1,3 +1,4 @@
+import { media } from './media'
 import { makeGlass } from './glass'
 
 export const clamp = (x: number) => Math.max(0, Math.min(1, x))
@@ -46,7 +47,7 @@ export function director(root: HTMLElement, invalidate: () => void) {
     }
     if (file.endsWith('-glass') || file.startsWith(scene.id + '-small') || file === scene.id)
       img.fetchPriority = 'high'
-    img.src = '/media/' + file + '.webp'
+    img.src = media(file + '.webp')
     return img
   }
   const skyFile = (s: Shot) => s.id + (compact.matches ? '-small' : '')
@@ -96,7 +97,7 @@ export function director(root: HTMLElement, invalidate: () => void) {
     h = root.offsetHeight
     size = Math.min(Math.round(flask.offsetWidth * Math.min(devicePixelRatio, 1.75)), 1152)
     if (scene) {
-      const src = '/media/' + scene.id + (compact.matches ? '-small' : '') + '.webp'
+      const src = media(scene.id + (compact.matches ? '-small' : '') + '.webp')
       const sky = air.querySelector('img')
       if (sky && sky.getAttribute('src') !== src) {
         sky.hidden = false
@@ -132,7 +133,7 @@ export function director(root: HTMLElement, invalidate: () => void) {
     const seam = turn > 0 ? sweep * 68 - 18 : 118 - sweep * 68
     if (sweep && adjacent) {
       const key = adjacent + (compact.matches ? '-small' : '')
-      const src = '/media/' + key + '.webp'
+      const src = media(key + '.webp')
       if (edge?.getAttribute('src') !== src) {
         edge?.remove()
         edge = staged?.key === key ? staged.images[0] : image(key)
