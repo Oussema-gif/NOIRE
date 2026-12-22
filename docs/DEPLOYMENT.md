@@ -26,4 +26,4 @@ Validated locally with Python tomllib, the configured build and Vite preview. Ro
 
 ## Offline demos · 22 December 2026
 
-The [two private review downloads](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0) open from extracted folders. Reproduce them with `npm run demos` and the system `zip` utility. The comparison includes portfolio material. Keep both archives out of the web root. The hosting instructions above apply only to the normal `npm run build` output. Archive sizes and checksums in the earlier release notes describe those historical files.
+The [two offline demos](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0) open from extracted folders. Reproduce them with `npm run demos` and the system `zip` utility. The comparison includes portfolio material. Keep both archives out of the web root. The hosting instructions above apply only to the normal `npm run build` output. Archive sizes and checksums in the earlier release notes describe those historical files.

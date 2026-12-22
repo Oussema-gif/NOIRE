@@ -26,9 +26,9 @@
 
 ## Try it offline
 
-Sign in to GitHub with access to this private repository. Download either ZIP, **extract the whole folder**, then open **`index.html`** in a desktop browser. Both demos work offline with no installation or local server.
+Download either ZIP, **extract the whole folder**, then open **`index.html`** in a desktop browser. Both demos work offline with no installation or local server.
 
-| Private download | What to try |
+| Download | What to try |
 | --- | --- |
 | **[Interactive collection](https://github.com/Oussema-gif/NOIRE/releases/download/demos-2.1.0/NOIRE-Collection.zip)** · 16.4 MB | Hold a turn halfway. Release, scroll into the lettering, then open a scent note. Choose **Play film** for the 12-second campaign cut. |
 | **[Before and after](https://github.com/Oussema-gif/NOIRE/releases/download/demos-2.1.0/NOIRE-Comparison.zip)** · 31.5 MB | Play two recorded tours on a shared timeline. Switch between **Desktop** and **Phone**. Seek to **17 s** to compare the closing shots. Requires WebM playback. |

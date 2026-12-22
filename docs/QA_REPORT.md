@@ -97,3 +97,7 @@ Browser plugin not available. The project Playwright installation opened the ext
 The first local build loaded the images but Chromium and WebKit blocked the masks used for reflected highlights. The downloadable build now embeds the three masks alongside the three WebGL textures. Firefox also reported a lookup of an empty section ID, fixed by checking the fragment first. The checks above were repeated on the corrected archives.
 
 For a manual repeat, extract both downloads, disconnect from the network, and open each `index.html` in a desktop browser. A ZIP preview cannot load its sibling files. Use a WebM-capable browser for the comparison. The sizes emulate phones and do not establish support for every mobile file viewer or real device.
+
+## Public access check · 22 December 2026
+
+After the visibility change, `gh api repos/Oussema-gif/NOIRE` returned public visibility and Pages disabled. An unauthenticated `curl -q -fsSL` request returned HTTP 200 for the repository. With `--range 0-15`, both demo ZIPs and both MP4 files returned HTTP 206 and 16 bytes each without credentials. This verified download access. The application and release binaries are unchanged.

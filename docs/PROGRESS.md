@@ -53,4 +53,8 @@ Renamed the existing GitHub repository to Oussema-gif/NOIRE and repointed origin
 
 `npm run demos` creates the two private ZIPs in `.work/demos/`. Only this build embeds the textures and masks for local file playback. The desktop and phone-width offline checks passed in Chromium, Firefox and WebKit after correcting local masks and the empty-fragment warning. Typecheck, lint, 8 unit tests, build, 44 browser tests and both archive integrity checks passed. See [QA](QA_REPORT.md) for exact results and limitations.
 
-For review, open the [private release](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0), extract the selected ZIP, then open `index.html`. No publication is authorized. No outstanding media jobs or known blocking defects in the tested browsers. Physical devices and mobile file handlers remain unverified.
+For review, open the [release](https://github.com/Oussema-gif/NOIRE/releases/tag/demos-2.1.0), extract the selected ZIP, then open `index.html`. Website deployment remains outside this release. No outstanding media jobs or known blocking defects in the tested browsers. Physical devices and mobile file handlers remain unverified.
+
+## Public repository · 22 December 2026
+
+Changed [Oussema-gif/NOIRE](https://github.com/Oussema-gif/NOIRE) to public at the owner's request. The Git history, source assets, prompts, and four existing release downloads are now publicly accessible. The commercial folder and private ZIPs remain local. GitHub Pages is disabled. No website deployment, new build of the demos or media generation was requested. Visitors can download either demo from the README without signing in.
